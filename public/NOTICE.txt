@@ -17,6 +17,10 @@ Tree trunk colour, normals, occlusion and roughness (bark.webp, bark-surface.web
 by Rob Tuytel, Poly Haven, CC0.
 https://polyhaven.com/a/bark_brown_01
 
+Angkot body wear (yani-oxidation.webp and yani-abraded.webp) adapted from
+Metal Plate 02 by Rob Tuytel, Poly Haven, CC0.
+https://polyhaven.com/a/metal_plate_02
+
 Street network, water, street names and building data © OpenStreetMap contributors.
 https://www.openstreetmap.org/copyright
 Derived databases (roads.bin, pondokMap.json, tools/survey/pondok-*.json.gz, streets.json, streetBlades.json, sideRoads.json, blocks.json, neighbourhood.json, places.json, roadSurvey.json, banks.json, southBank.json and the mapped course alignments, plus the OSM map extract in Bekasi-osm.blend)

@@ -1,8 +1,58 @@
-# Angkot Balap · Kalimalang
+# Angkot Balap · Game Balapan Angkot Bekasi
 
-[Play in your browser](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/) · [Explore Bekasi and the routes](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/) · [Player guide](GUIDE.md) · [Security](SECURITY.md)
+[**Main sekarang**](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/) · [Panduan lintasan](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/) · [Garasi angkot](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/?garage) · [Run locally](#run-locally) · [Player guide](GUIDE.md)
 
-Race a Bekasi angkot along Kalimalang, across the Summarecon flyover or through the streets of Pondok Gede. Choose from 13 angkots and ten preset courses, or draw your own route. Race five AI drivers in solo mode or invite up to five friends. The game runs on Three.js and WebGL 2 with keyboard, touch and optional tilt steering.
+[![Angkot Balap — K02 merah melaju di bawah jalan layang Bekasi pada malam hari](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/angkot-balap-bekasi.jpg)](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/)
+
+Coba **balapan Kalimalang** dari Jatibening sampai Bekasi Cyber Park, atau pacu K02 Pondok Gede melewati Stadion Patriot menuju flyover Summarecon. Pilih satu dari **13 angkot** dan **10 lintasan**, lalu mulai balapan di HP atau komputer tanpa instalasi.
+
+Angkot Balap is a browser racing game set in Bekasi, Indonesia. Drive an angkot, a local public minibus, against five AI rivals or invite up to five friends. Race through rain, drift around traffic and time your nitro boost. The game runs on Three.js and WebGL 2 with keyboard, touch and tilt controls.
+
+| [Bekasi Kota · Hujan malam](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/?course=bekasi-kota&midnight=0&weather=night-rain) | [Kalimalang Sprint · Badai](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/?course=kalimalang&midnight=0&weather=storm) |
+| --- | --- |
+| ![JAK22 di bawah lampu warna-warni Jembatan K.H. Noer Ali Summarecon](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/bekasi-kota.jpg) | ![K02 dan K22A berlomba di sisi Kalimalang saat hujan](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/kalimalang.jpg) |
+
+## Lintasan balap di Bekasi
+
+Untuk mencoba **Kalimalang malam**, buka [Midnight Race](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/?course=kalimalang&midnight=1). Pilih nama lintasan di bawah untuk melihat peta, daftar jalan, dan patokan sepanjang rute.
+
+| Lintasan | Jarak | Jalan dan patokan |
+| --- | ---: | --- |
+| [Kalimalang Sprint](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/kalimalang-sprint/) | 5,45 km | Jatibening, Jembatan Caman, Bekasi Cyber Park |
+| [Pekayon Rush](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/pekayon-rush/) | 3,98 km | Bekasi Barat, Revo Town, Pekayon Raya |
+| [Hasibuan Run](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/hasibuan-run/) | 3,11 km | Stadion Patriot Candrabhaga, Jalan Mayor Madmuin Hasibuan |
+| [Pekayon Circuit](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/pekayon-circuit/) | 3,91 km | Pulau Ribung, Bacang Raya, Tugu Kemandoran |
+| [Cikunir Crossing](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/cikunir-crossing/) | 6,75 km | Jalan Chandrabaga, Cikunir Raya, Gunadarma J6 |
+| [Bekasi Kota](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/bekasi-kota/) | 3,03 km | Grand Metropolitan, Jalan Ahmad Yani, flyover Summarecon |
+| [Galaxy Park Run](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/galaxy-park-run/) | 4,67 km | Grand Galaxy Park, Pekayon, Metropolitan Mall |
+| [Jatiwaringin](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/jatiwaringin/) | 5,07 km | Jalan Jatiwaringin, RSUD Pondok Gede, Plaza Pondok Gede |
+| [Pondok Gede](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/pondok-gede/) | 16,77 km | Bekasi Cyber Park, Jatikramat, Jatimakmur, Plaza Pondok Gede |
+| [Japek Express](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/japek-express/) | 7,74 km | Tol Jakarta–Cikampek, Jatibening–Bekasi Timur, empat terowongan fiktif |
+
+<details>
+<summary><strong>13 angkot Bekasi dan sekitarnya · Kode, nama, dan trayek</strong></summary>
+
+Kode angkot mengikuti papan trayek di garasi. Pilih kode untuk melihat jalur angkutan umum dan kabinnya. Dalam game, semua angkot bisa dipakai di semua lintasan.
+
+| Angkot | Trayek atau koridor |
+| --- | --- |
+| [K01 Pulo Gadung](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#K01) | Perumnas III – Pulo Gadung |
+| [K03 Kranji](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#K03) | Pasar Kranji – Pondok Gede – Kampung Rambutan |
+| [K06A Kranggan](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#K06A) | Pondok Gede – Kampung Rambutan – Kranggan |
+| [K40 Pekayon](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#K40) | Pekayon – Pondok Gede – Kampung Rambutan |
+| [K02 Pondok Gede](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#K02) | Terminal Bekasi – Pondok Gede |
+| [K05 Cikunir](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#K05) | Terminal Bekasi – Cikunir |
+| [K05A Galaxi](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#K05A) | Terminal Bekasi – Galaxi |
+| [K25 Sumber Arta](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#K25) | Sumber Arta – Terminal Bekasi |
+| [K22A Kalimalang](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#K22A) | Pondok Gede – Kalimalang – Wali Kota |
+| [JAK06 Kp. Rambutan](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#JAK06) | Kampung Rambutan – Pondok Gede |
+| [JAK22 Penas](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#JAK22) | Dwikora – Penas Kalimalang |
+| [JAK39 Duren Sawit](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#JAK39) | Kalimalang – Duren Sawit |
+| [M26 Perumnas II](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/angkot-bekasi/#M26) | Perumnas II, Bekasi – Kampung Melayu |
+
+Lihat [sumber data trayek](VEHICLES.md#route-boards). Lintasan balap sudah disesuaikan untuk permainan.
+
+</details>
 
 ## Run locally
 
@@ -20,6 +70,10 @@ Open [the game](http://127.0.0.1:5173/) or [the Indonesian route guide](http://1
 
 ## Runtime assets
 
+[Download the 93 game images](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/angkot-balap-images-v1.zip) · [Screenshots and SHA-256 checksums](https://github.com/AlleyBo55/angkot-balap/releases/tag/images-v1)
+
+The optional image pack contains the artwork, textures, icons, KartaView previews and their license notices. Extract the ZIP into the repository root, keeping existing files. Run `npm run assets` to verify the images and restore the remaining map and audio files. You can also skip the ZIP and use the command alone.
+
 Git contains the game code, text data, tests, license notices and tools. The map binary, images, original race music, Blender scenes, model weights, survey archives and generated builds stay outside Git. The compact JSON geometry in `src/` is a required input shared by the renderer and tests. The web build only reads it.
 
 `npm run assets` restores 105 runtime files (about 31 MB) from the published game into `public/`. It checks each file against [assets.lock.json](assets.lock.json), skips verified copies and refuses redirects or changed local files. It does not need credentials. To use an existing matching asset set instead, pass its `public` directory, containing `roads.bin`, `art/`, the PNG icons and `radio/`.
@@ -32,6 +86,10 @@ npm run check:assets
 If a transfer is interrupted, rerun the command. For a hash mismatch, keep a backup of the changed file and restore a matching copy. The live site can advance beyond an old checkout. Keep a local copy of the assets for releases you need to reproduce. When deliberately changing a runtime file, review its rights and metadata, update its SHA-256 entry and make the matching file available on the game host.
 
 ## Controls
+
+![Balapan Kalimalang di HP dengan tombol kemudi, rem, drift dan NOS](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/balapan-mobile.jpg)
+
+[See the desktop race HUD](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/balapan-desktop.jpg) · [Compare layouts on different screens](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/devices.html)
 
 | Action | Keyboard |
 | --- | --- |
@@ -80,7 +138,7 @@ Copy [the empty template](.env.example) to `.env` only if configuring a service.
 
 **Multiplayer.** Vite starts a local Colyseus server automatically. For a standalone host run `npm run multiplayer` or build [Dockerfile.multiplayer](Dockerfile.multiplayer) after restoring the assets. The default listener is `127.0.0.1:2567`. Production mode binds to all interfaces. See [room setup and networking](GUIDE.md#multiplayer) before exposing a server.
 
-**Hosted game.** The deployed version uses a Worker with `ASSETS` and a D1 binding named `DB`. Apply [the SQL migrations](drizzle/) in filename order. A separate Sites project needs its own private `.openai/hosting.json`. The build copies this file only when present. The public checkout contains no hosting identity. A static-only upload cannot run hosted scores, room signaling or station updates. Review canonical and sitemap URLs in `index.html` and `tools/guide.mjs` before hosting a fork.
+**Hosted game.** The deployed version uses a Worker with `ASSETS` and a D1 binding named `DB`. Apply [the SQL migrations](drizzle/) in filename order. A separate Sites project needs its own private `.openai/hosting.json`. The build copies this file only when present. The public checkout contains no hosting identity. A static-only upload cannot run hosted scores, room signaling or station updates. Review canonical and sitemap URLs in `index.html`, `public/manifest.webmanifest` and `tools/guide.mjs` before hosting a fork.
 
 **Radio.** The default playlist works without an owner key. [Radio administration](RADIO.md) explains the separate `.env.radio`, approved destination and Worker secret. Every `VITE_` value is browser-visible. See [security and release checks](SECURITY.md) before publishing.
 
