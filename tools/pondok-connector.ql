@@ -1,0 +1,2 @@
+[out:json][timeout:80][bbox:-6.295,106.911,-6.242,106.997];
+(way[highway~"^(primary|secondary|tertiary|motorway|trunk|primary_link|secondary_link|motorway_link|trunk_link|tertiary_link|unclassified|residential|living_street)$"];way[waterway~"canal|river"];node[highway~"crossing|bus_stop|traffic_signals"];nwr[amenity~"fuel|hospital|university|school"];nwr[shop~"mall|supermarket|convenience"];);out geom;

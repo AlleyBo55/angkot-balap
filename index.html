@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+ <meta name="theme-color" content="#06091c">
+ <title>Angkot Balap | Game Balapan Angkot Bekasi di Kalimalang</title>
+ <meta name="description" lang="id" content="Main Angkot Balap, game balapan angkot Bekasi di browser. Pilih 13 angkot dan 10 lintasan, dari Kalimalang malam sampai flyover Summarecon. Solo atau bersama teman.">
+ <link rel="canonical" href="https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/">
+ <meta name="robots" content="index,follow,max-image-preview:large">
+ <meta property="og:type" content="website">
+ <meta property="og:locale" content="id_ID">
+ <meta property="og:site_name" content="Angkot Balap">
+ <meta property="og:title" content="Angkot Balap — Balapan Kalimalang dan Bekasi">
+ <meta property="og:description" content="Pilih angkot dan lintasan. Jajal jalanan Bekasi, hujan malam di Kalimalang, atau tanjakan menuju Summarecon.">
+ <meta property="og:url" content="https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/">
+ <meta property="og:image" content="https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/art/midnight.jpg">
+ <meta property="og:image:alt" content="Angkot K02 merah melaju di Kalimalang pada malam hari">
+ <meta name="twitter:card" content="summary_large_image">
+ <script type="application/ld+json">
+ {"@context":"https://schema.org","@type":"VideoGame","name":"Angkot Balap","alternateName":"Angkot Balap Kalimalang","description":"Game balapan angkot di Bekasi dengan 13 pilihan angkot dan 10 lintasan, termasuk Kalimalang Sprint dan Bekasi Kota.","url":"https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/","image":"https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/art/midnight.jpg","inLanguage":"en","genre":"Racing","gamePlatform":"Web browser","playMode":["https://schema.org/SinglePlayer","https://schema.org/MultiPlayer"],"contentLocation":{"@type":"City","name":"Bekasi"},"subjectOf":{"@type":"WebPage","url":"https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/"}}
+ </script>
+ <link rel="preload" href="/art/midnight.jpg" as="image">
+ <link rel="icon" href="/icon.svg">
+ <link rel="manifest" href="/manifest.webmanifest">
+ <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+ <meta name="apple-mobile-web-app-title" content="Angkot Balap">
+ <meta name="mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+ <main id="app" class="midnight">
+  <div id="art"></div><div id="world"></div>
+  <header>
+   <button id="explore" class="location" aria-label="Explore Kalimalang, Bekasi" title="Explore Kalimalang"><i></i><span>Kalimalang <strong> / Bekasi</strong></span><b>Explore ↗</b></button>
+   <div class="utilities">
+    <a id="guide" href="/panduan/" title="Panduan angkot dan rute Bekasi" aria-label="Panduan angkot dan rute Bekasi" lang="id">
+     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M2 4l6-2 8 3 6-2v17l-6 2-8-3-6 2zm6-2v17m8 3V5"/></svg><span>Panduan</span>
+    </a>
+    <button id="audio" title="Toggle sound (M)" aria-label="Toggle sound"></button>
+    <button id="home-more" type="button" aria-controls="home-tools" aria-expanded="false">
+     <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu
+    </button>
+    <div id="home-tools" role="group" aria-label="Game options">
+     <button id="scores" data-icon="trophy" aria-label="Leaderboard">Leaderboard</button>
+     <button id="controls" data-icon="pad">Controls</button>
+     <button id="settings" data-icon="settings" aria-label="Settings" title="Settings · WebGL 2 and sound">Settings</button>
+     <button id="radio-open" data-icon="music" title="Race Radio" aria-label="Race Radio" aria-haspopup="dialog">Radio</button>
+     <button id="fullscreen" data-icon="expand" title="Fullscreen (F)" aria-label="Fullscreen">Fullscreen</button>
+    </div>
+   </div>
+  </header>
+  <section id="home">
+    <div class="menu">
+     <h1 aria-label="Angkot Balap"><img src="/art/logo.svg" alt="Angkot Balap"></h1>
+     <nav aria-label="Race modes">
+      <button id="start" class="action primary" data-icon="flag">Start race <span class="streaks"><i></i><i></i><i></i></span></button>
+      <button id="multiplayer" class="action" aria-haspopup="dialog" aria-controls="lobby" hidden>
+       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="9" cy="8" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a4 4 0 0 1 0 8m2 2a5 5 0 0 1 4 5v2"/>
+       </svg>Multiplayer
+      </button>
+      <button type="button" id="midnight" class="action" role="switch" aria-label="Midnight Race" aria-checked="true">
+       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15A9 9 0 0 1 9 3a9.5 9.5 0 1 0 12 12Z"/><path d="M17 2v6m-3-3h6m-8 5h2m-1-1v2"/>
+       </svg>Midnight Race <span aria-hidden="true">On</span>
+      </button>
+     </nav>
+    </div>
+    <footer>
+     <button id="garage" aria-label="Garage" aria-describedby="selectedCar">
+      <span class="depot-icon" data-icon="car"></span>
+      <span id="selectedCar"><small>Garage <span class="swatch"></span><span id="home-skill"></span></small><b></b></span>
+     </button>
+     <button id="route" aria-label="Select route" aria-describedby="selectedRoute">
+      <svg id="course-trace" aria-hidden="true" viewBox="0 0 80 46"><polyline/><circle r="4"/><circle r="4"/></svg>
+      <span id="selectedRoute"><small>Select route</small><b></b></span>
+     </button>
+     <div id="best"><span data-icon="trophy"></span><span><small>Personal best</small><b></b></span></div>
+    <aside id="install-offer" aria-label="Install Angkot Balap" hidden>
+     <button type="button" id="install-app" aria-label="Install Angkot Balap">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Install
+     </button>
+     <button type="button" id="install-close" aria-label="Dismiss install prompt"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </aside>
+    </footer>
+  </section>
+  <section id="screen" hidden></section>
+  <section id="hud" hidden>
+   <div class="hud-safe">
+   <div class="raceTop"><div><small>Position</small><strong id="place"></strong> / 6</div><div class="timeline"><div><span id="time"></span><span id="left"></span></div><div class="bar"><i id="progress"></i></div></div><button id="skip-track" aria-label="Next song" title="Next song (N)" hidden><span></span><i data-icon="next"></i></button><button id="pause" aria-label="Pause" data-icon="pause"></button></div>
+   <canvas id="minimap" width="360" height="360" aria-label="Course map"></canvas>
+   <div id="incoming" hidden><strong></strong><span></span><i></i></div>
+   <button id="ability" type="button" data-key="KeyX" aria-keyshortcuts="X" aria-label="Use vehicle skill">
+    <span class="power-logo"></span><span class="power-kind">Skill</span><b>Skill</b><kbd>X</kbd><small>On GO</small>
+   </button>
+   <div id="weapons" hidden>
+    <button id="rocket" type="button" data-key="KeyQ" aria-label="Fire a homing rocket" title="Q · Lock onto a rival up to 180 m ahead"><kbd>Q</kbd><span data-icon="rocket"></span><b>Rocket</b><small>Ready</small></button>
+    <button id="horn" type="button" data-key="KeyE" aria-label="Telolet klakson shockwave, costs 32 nitro" title="Telolet · Push rivals within 20 m for 32 N₂O"><kbd>E</kbd><span data-icon="sound"></span><b>Klakson</b><small>32 N₂O</small></button>
+   </div>
+   <div id="skill"><div class="burstBars"><i></i><i></i><i></i><i></i></div><span>Burst</span></div>
+   <div id="message"></div><div id="bonus"></div>
+   <div class="meter"><canvas id="dial" width="360" height="360"></canvas><span id="gear">N</span><strong id="speed">0</strong><span class="unit">KM/H</span>
+    <span id="turbo" hidden><b>TURBO</b><i></i></span>
+    <button id="nos" type="button" data-key="ShiftLeft" aria-label="Hold Shift for NOS, tap Shift when Burst is ready" title="Hold Shift for NOS above 14 km/h · Tap Shift for Burst">
+      <span class="bar"><i id="nitro"></i></span>
+      <span id="nos-action">Hold</span><kbd>Shift</kbd><b>NOS</b><small>100%</small>
+    </button><span hidden id="damage"></span></div>
+   <div id="tilt-note" role="status"></div>
+   <div id="touch">
+    <div class="steering" role="group" aria-label="Steering">
+     <button type="button" data-key="ArrowLeft" aria-label="Steer left"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+     <button type="button" data-key="ArrowRight" aria-label="Steer right"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+    <div class="pedals" role="group" aria-label="Pedals and nitro">
+     <button type="button" data-key="ArrowDown" aria-label="Brake">Brake</button>
+     <button type="button" data-key="Space" aria-label="Drift while steering">Drift</button>
+     <button type="button" id="touch-nos" data-key="ShiftLeft" data-icon="bolt" aria-label="Hold NOS for nitro, tap when Burst is ready"><i aria-hidden="true"></i><span>Hold NOS</span></button>
+     <button type="button" data-key="ArrowUp" aria-label="Accelerate">Gas</button>
+    </div>
+   </div>
+   </div>
+   <div id="friend" aria-hidden="true" hidden></div>
+   <div id="targetLock" aria-hidden="true" hidden><span></span><svg viewBox="0 0 40 13" width="40" height="13"><path d="M1 1 20 11 39 1" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+   <div id="lines"></div><div id="impact"></div>
+  </section>
+  <dialog id="dialog"></dialog>
+  <dialog id="setup" aria-labelledby="setup-title"></dialog>
+  <dialog id="radio" aria-labelledby="radio-heading"></dialog>
+  <dialog id="lobby" aria-labelledby="lobby-title"></dialog>
+ </main>
+ <script type="module" src="/src/main.js"></script>
+</body></html>

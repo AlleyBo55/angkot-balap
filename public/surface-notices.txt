@@ -1,0 +1,32 @@
+Angkot Balap   /   Architectural surface sources
+
+These CC0 1.0 materials come from Poly Haven.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Concrete Layers   •   Amal Kumar   •   1.55 m
+https://polyhaven.com/a/concrete_layers
+
+Dirty Tiles   •   Matterfield and Jenelle van Heerden   •   2.26 m
+https://polyhaven.com/a/dirty_tiles
+
+Painted Metal Shutter   •   Charlotte Baglioni, Dario Barresi and Rico Cilliers   •   2.00 m
+https://polyhaven.com/a/painted_metal_shutter
+
+Rusty Metal 02   •   Rob Tuytel   •   1.00 m
+https://polyhaven.com/a/rusty_metal_02
+
+Brick Wall 09   •   Rob Tuytel and Matterfield   •   2.01 m
+https://polyhaven.com/a/brick_wall_09
+
+Clay Roof Tiles 02   •   Amal Kumar   •   2.50 m
+https://polyhaven.com/a/clay_roof_tiles_02
+
+The game uses two 768 × 512 WebP sheets. The six cells are in the
+order above, read across each row. Each 1K set was downsampled to
+224 × 224 with a 16-pixel periodic border. structure-colour.webp
+holds diffuse sRGB colour. structure-surface.webp packs OpenGL normal
+X and Y, roughness and occlusion in RGBA. Occlusion uses 16 levels.
+The shader reconstructs normal Z and varies tint and weathering in
+the scene. The material scans are examples of the corresponding
+surfaces, with no claim that they were collected at these locations.

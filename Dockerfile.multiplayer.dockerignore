@@ -1,0 +1,27 @@
+# Only send these game files to the builder. Never send local environment files.
+**
+!package.json
+!package-lock.json
+!public/roads.bin
+!server/multiplayer.js
+!server/raceRoom.js
+!server/verification.js
+!server/verify.js
+!src/abilities.js
+!src/bekasiKota.js
+!src/bodies.json
+!src/combat.js
+!src/contact.js
+!src/courses.js
+!src/driverName.js
+!src/forecast.js
+!src/gridReplay.js
+!src/handling.js
+!src/kalimalang.js
+!src/pondokMap.json
+!src/raceFrame.js
+!src/replay.js
+!src/roadworks.js
+!src/routes.js
+!src/sim.js
+!src/storage.js

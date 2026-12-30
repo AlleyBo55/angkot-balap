@@ -1,0 +1,18 @@
+#turbo{
+ display:flex;align-items:center;gap:.4em;position:absolute;top:74%;width:70%;
+ font:italic 800 clamp(12px,1.35vh,18px)/1 var(--headline);letter-spacing:.05em;
+ color:#c5f8ff;text-shadow:0 0 6px #00ceff
+}
+#turbo i{
+ flex:1;height:6px;background:linear-gradient(to right,#43eaff var(--spool,0%),#162440 var(--spool,0%));
+ transform:skewX(-18deg);mask-image:repeating-linear-gradient(90deg,black 0 8%,transparent 8% 10%)
+}
+#hud.midnight-race:not(.mobile-controls) #nos{top:84%}
+#hud.midnight-race:not(.mobile-controls) #damage{top:102%}
+#hud.midnight-race:not(.mobile-controls) .meter{bottom:max(5vh,27px)}
+#hud.mobile-controls #turbo{position:static;width:90%;margin-top:3px;font-size:11px;gap:3px}
+.mobile-controls #turbo i{height:5px}
+@media(max-height:470px){
+ #hud.midnight-race:not(.mobile-controls) #damage{top:38%;right:103%}
+}
+@media(prefers-reduced-motion:reduce){#hud #lines{display:none}}

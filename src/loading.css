@@ -1,0 +1,50 @@
+.race-load{
+ position:fixed;inset:0;z-index:50;display:flex;align-items:center;
+ padding:4vh max(7vw,env(safe-area-inset-left)) 4vh max(7vw,env(safe-area-inset-left));
+ background:linear-gradient(90deg,#040719f7,#07102bce 37%,#0610344d 84%),var(--sprint,url('/art/sprint.jpg')) center/cover #060a22
+}
+.load-inner{width:min(520px,53vw);min-width:0}
+.load-logo{display:block;width:min(80%,55vh);margin:0 0 clamp(18px,6vh,70px) -4%}
+.load-status,.load-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.load-status{align-items:flex-end}
+.load-status small{color:var(--cyan);margin-bottom:8px;font-size:12px;letter-spacing:.2em}
+.load-status h2,.load-status b{font:italic 800 clamp(30px,4.2vw,62px)/.97 var(--headline);text-transform:uppercase;margin:0}
+.load-status b{color:var(--yellow);font-variant-numeric:tabular-nums}
+.load-meter{position:relative;overflow:hidden;background:#ffffff36;height:10px;transform:skewX(-17deg);margin:18px 0 13px}
+.load-meter i{position:absolute;inset:0;transform-origin:left;background:linear-gradient(90deg,#ff9128,var(--yellow));transition:transform .14s ease-out}
+.load-meter:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 45%,#fff8,transparent 55%);animation:load-pass 1.35s linear infinite}
+@keyframes load-pass{from{transform:translateX(-66%)}to{transform:translateX(66%)}}
+.load-row{font-size:15px;min-height:36px}
+.load-time{font-size:13px;color:#d6e2ff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.race-load button{margin-top:3vh;padding:0 21px;min-height:44px;border:1px solid #a7b6db77;border-radius:6px;background:#070a2066;font-size:13px;letter-spacing:.09em}
+.race-load button:hover{color:var(--yellow);border-color:currentColor}
+@media(max-width:700px) and (orientation:portrait){
+ .race-load{align-items:flex-end;padding-bottom:max(9vh,env(safe-area-inset-bottom));background:linear-gradient(0deg,#040719 10%,#070d25dc 41%,#02062128 85%),var(--sprint,url('/art/sprint.jpg')) 66% center/cover #060a22}
+ .load-inner{width:100%}.load-row{flex-wrap:wrap;gap:5px 16px;align-content:flex-start;min-height:47px}
+ .load-logo{width:74%;margin-bottom:4vh}
+}
+@media(max-height:540px){.load-inner{width:min(72vw,490px)}.load-logo{width:39vh;margin-bottom:4vh}.load-row{font-size:13px}.race-load button{margin-top:1vh}.load-meter{margin:12px 0 9px}}
+@media(max-height:300px){.load-logo{display:none}}
+@media(prefers-reduced-motion:reduce){.load-meter:after{animation:none}.load-meter i{transition:none}}
+
+/* Keep the garage roster and navigation usable while the preview loads. */
+.garage-load{
+ position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none;
+ background:radial-gradient(ellipse at center,#151e33fa,#0c111cef 80%);
+ container-type:size
+}
+.garage-progress{width:min(84%,490px)}
+.garage-load .load-status strong,.garage-load .load-status b{
+ font:italic 800 clamp(24px,6.6cqw,44px)/1 var(--headline);text-transform:uppercase
+}
+.garage-load .load-status strong{display:block;text-wrap:balance}
+.garage-load .load-status b{font-variant-numeric:tabular-nums}
+.garage-load .load-status small{margin-bottom:7px}
+.garage-load .load-row{flex-wrap:wrap;min-height:0;gap:4px 12px}
+.garage-load .load-time{margin-left:auto}
+@container (max-width:425px) or (max-height:170px){
+ .garage-progress{width:89%}
+ .garage-load .load-meter{height:7px;margin:10px 1px}
+ .garage-load .load-row,.garage-load .load-time{font-size:12px}
+ .garage-load .load-status small{font-size:10px}
+}

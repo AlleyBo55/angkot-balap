@@ -1,0 +1,251 @@
+Angkot Balap — Kalimalang
+
+Daylight cloud panorama (awan-hdr.webp, awan.webp) adapted from Sunflowers (Pure Sky)
+by Sergej Majboroda and Jarod Guest, Poly Haven, CC0.
+https://polyhaven.com/a/sunflowers_puresky
+
+Storm sky (badai-hdr.webp, badai.webp) adapted from Approaching Storm by Greg Zaal,
+Poly Haven, CC0. The game samples only the upper sky.
+https://polyhaven.com/a/approaching_storm
+
+Road material (asphalt033.webp, grit.webp) derived from ambientCG Asphalt 033,
+CC0. Packed color, normal, occlusion, displacement and roughness from surface photogrammetry.
+https://ambientcg.com/a/Asphalt033
+https://docs.ambientcg.com/license/
+
+Tree trunk colour, normals, occlusion and roughness (bark.webp, bark-surface.webp) adapted from Bark Brown 01
+by Rob Tuytel, Poly Haven, CC0.
+https://polyhaven.com/a/bark_brown_01
+
+Street network, water, street names and building data © OpenStreetMap contributors.
+https://www.openstreetmap.org/copyright
+Derived databases (roads.bin, pondokMap.json, tools/survey/pondok-*.json.gz, streets.json, streetBlades.json, sideRoads.json, blocks.json, neighbourhood.json, places.json, roadSurvey.json, banks.json, southBank.json and the mapped course alignments, plus the OSM map extract in Bekasi-osm.blend)
+are available under the Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+Tiles from OpenFreeMap https://openfreemap.org/ via OpenMapTiles https://openmaptiles.org/
+The courses simplify geometry and ignore legal driving directions. For play only.
+
+Additional roadside outlines in footprints.json include Microsoft Global ML Building Footprints, Indonesia, quadkey 310013000 (February 2026), under CDLA-Permissive-2.0, and OpenStreetMap contributor data under ODbL. See footprint-license.txt for the notices and terms.
+
+Three.js
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Barlow and Barlow Condensed
+Google Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Bekasi street photographs (kv-*.jpg) © Grab and KartaView Contributors
+Unmodified KartaView previews licensed under CC BY-SA 4.0. The license applies to the photographs and their location metadata.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://kartaview.org/terms
+785146162 · 2020-06-08 · https://api.kartaview.org/2.0/photo/785146162
+785146274 · 2020-06-08 · https://api.kartaview.org/2.0/photo/785146274
+785146422 · 2020-06-08 · https://api.kartaview.org/2.0/photo/785146422
+950261222 · 2020-06-25 · https://api.kartaview.org/2.0/photo/950261222
+950262002 · 2020-06-25 · https://api.kartaview.org/2.0/photo/950262002
+950262682 · 2020-06-25 · https://api.kartaview.org/2.0/photo/950262682
+950263466 · 2020-06-25 · https://api.kartaview.org/2.0/photo/950263466
+950264298 · 2020-06-25 · https://api.kartaview.org/2.0/photo/950264298
+950264910 · 2020-06-25 · https://api.kartaview.org/2.0/photo/950264910
+951756558 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951756558
+951757190 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951757190
+951757978 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951757978
+951753734 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951753734
+951754234 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951754234
+951757346 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951757346
+895190422 · 2020-06-26 · https://api.kartaview.org/2.0/photo/895190422
+892820766 · 2020-06-25 · https://api.kartaview.org/2.0/photo/892820766
+951764858 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951764858
+766637458 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637458
+766637622 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637622
+766637766 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637766
+766637790 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637790
+766637822 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637822
+766637850 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637850
+766637866 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637866
+766637898 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637898
+766637902 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637902
+766637918 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637918
+951761766 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951761766
+950265546 · 2020-06-25 · https://api.kartaview.org/2.0/photo/950265546
+895189318 · 2020-06-26 · https://api.kartaview.org/2.0/photo/895189318
+951756122 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951756122
+951754522 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951754522
+951754842 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951754842
+951758238 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951758238
+951758598 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951758598
+951756882 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951756882
+892820222 · 2020-06-25 · https://api.kartaview.org/2.0/photo/892820222
+806643482 · 2020-06-13 · https://api.kartaview.org/2.0/photo/806643482
+951765402 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951765402
+766637950 · 2020-06-03 · https://api.kartaview.org/2.0/photo/766637950
+951762378 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951762378
+950267326 · 2020-06-25 · https://api.kartaview.org/2.0/photo/950267326
+806720462 · 2020-06-13 · https://api.kartaview.org/2.0/photo/806720462
+806720558 · 2020-06-13 · https://api.kartaview.org/2.0/photo/806720558
+806720850 · 2020-06-13 · https://api.kartaview.org/2.0/photo/806720850
+813201726 · 2020-06-14 · https://api.kartaview.org/2.0/photo/813201726
+806721870 · 2020-06-13 · https://api.kartaview.org/2.0/photo/806721870
+806722042 · 2020-06-13 · https://api.kartaview.org/2.0/photo/806722042
+806722130 · 2020-06-13 · https://api.kartaview.org/2.0/photo/806722130
+813202578 · 2020-06-14 · https://api.kartaview.org/2.0/photo/813202578
+951754890 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951754890
+951756702 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951756702
+951763282 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951763282
+951765090 · 2020-06-25 · https://api.kartaview.org/2.0/photo/951765090
+969357314 · 2020-06-27 · https://api.kartaview.org/2.0/photo/969357314
+969362250 · 2020-06-27 · https://api.kartaview.org/2.0/photo/969362250
+811524378 · 2020-06-14 · https://api.kartaview.org/2.0/photo/811524378
+811524482 · 2020-06-14 · https://api.kartaview.org/2.0/photo/811524482
+
+Summarecon skyline survey (kotaSurvey.json)
+© Grab and KartaView Contributors, 3 June 2020. Adaptation with camera
+fitting, triangulation, filtered facade coordinates and sampled colors.
+The derived point set is distributed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://api.kartaview.org/2.0/photo/766637898
+https://api.kartaview.org/2.0/photo/766637902
+https://api.kartaview.org/2.0/photo/766637906
+https://api.kartaview.org/2.0/photo/766637918
+Angkot Balap   /   Architectural surface sources
+
+These CC0 1.0 materials come from Poly Haven.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Concrete Layers   •   Amal Kumar   •   1.55 m
+https://polyhaven.com/a/concrete_layers
+
+Dirty Tiles   •   Matterfield and Jenelle van Heerden   •   2.26 m
+https://polyhaven.com/a/dirty_tiles
+
+Painted Metal Shutter   •   Charlotte Baglioni, Dario Barresi and Rico Cilliers   •   2.00 m
+https://polyhaven.com/a/painted_metal_shutter
+
+Rusty Metal 02   •   Rob Tuytel   •   1.00 m
+https://polyhaven.com/a/rusty_metal_02
+
+Brick Wall 09   •   Rob Tuytel and Matterfield   •   2.01 m
+https://polyhaven.com/a/brick_wall_09
+
+Clay Roof Tiles 02   •   Amal Kumar   •   2.50 m
+https://polyhaven.com/a/clay_roof_tiles_02
+
+The game uses two 768 × 512 WebP sheets. The six cells are in the
+order above, read across each row. Each 1K set was downsampled to
+224 × 224 with a 16-pixel periodic border. structure-colour.webp
+holds diffuse sRGB colour. structure-surface.webp packs OpenGL normal
+X and Y, roughness and occlusion in RGBA. Occlusion uses 16 levels.
+The shader reconstructs normal Z and varies tint and weathering in
+the scene. The material scans are examples of the corresponding
+surfaces, with no claim that they were collected at these locations.

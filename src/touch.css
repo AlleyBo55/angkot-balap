@@ -1,0 +1,97 @@
+#dialog,[data-driving-options]{overscroll-behavior:contain}
+#dialog .drive-options,#dialog .nos-help{border-top:1px solid #ffffff30;margin-top:18px;padding-top:15px}
+#dialog .drive-options small,#dialog .nos-help strong{color:var(--yellow);letter-spacing:.13em;font-size:12px}
+#dialog .nos-help strong{display:flex;align-items:center;gap:7px;color:var(--cyan)}
+#dialog .nos-help p,#dialog .drive-options p{font-size:14px;margin:7px 0 12px}
+#dialog .drive-options p:empty{display:none}
+#dialog .drive-row,#setup .drive-row{display:flex;gap:10px;align-items:center;margin-top:9px}
+.drive-row span{flex:1}
+#dialog .drive-row button,#setup .drive-row button{border-radius:8px;background:#090e24;min-width:62px;min-height:44px;border:1px solid #8293b686;font-size:13px;padding:0 10px}
+#dialog .drive-row button[aria-pressed=true],#setup .drive-row button[aria-pressed=true]{background:#15384b;border-color:#44e4ffa8;color:var(--cyan)}
+#dialog summary{padding:14px 0;color:var(--cyan);cursor:pointer}
+/* The star spends only this angkot's cooldown, never the nitro tank. */
+.ability-info{border-left:3px solid var(--skill-color);padding:6px 12px;background:linear-gradient(90deg,#070d23db,transparent);font-size:13px}
+.ability-info>div{display:flex;align-items:center;gap:7px;color:#dae0f3}
+.ability-info svg,.ability-info b{color:var(--skill-color)}
+.ability-info b{font:italic 800 21px var(--headline);letter-spacing:.035em;text-transform:uppercase}
+.ability-info p,#dialog .ability-info p{font-size:14px;color:#e4ebff;line-height:1.35;margin:2px 0 0}
+#dialog .ability-info{margin:14px 0}
+#home-skill{gap:5px;letter-spacing:.08em;color:color-mix(in srgb,var(--skill-color),white 24%)}
+#home-skill svg{width:1.18em;height:1.18em;color:inherit}
+.ability-info>div{flex-wrap:wrap;gap:3px 7px}
+.ability-info strong{color:#fff}
+.ability-info svg,.skill-chip svg{width:20px;height:20px}
+.ability-info b,.showroom .skill-chip{color:color-mix(in srgb,var(--skill-color),white 24%)}
+.showroom .option.active .skill-chip{color:var(--ink)}
+.ability-info>div span{font-variant-numeric:tabular-nums;letter-spacing:0}
+#ability{
+ --color:#ffaa34;--accent:color-mix(in srgb,var(--color),white 24%);
+ display:grid;position:absolute;z-index:4;bottom:calc(5vh + clamp(148px,min(19vw,30vh),300px));left:2.8vw;
+ grid-template-columns:auto 1fr auto;grid-template-rows:1fr auto;gap:3px 10px;
+ min-width:195px;min-height:61px;padding:9px 13px 11px 10px;
+ color:var(--accent);background:linear-gradient(110deg,#10182bf7,#050a1dda);border:1px solid #ccdafa59;
+ border-left:3px solid var(--color);border-radius:6px;overflow:hidden;touch-action:none;
+ box-shadow:0 3px 10px #0004;font-variant-numeric:tabular-nums
+}
+#ability .power-logo{grid-area:1/1/3/2}
+#ability svg{width:30px;height:30px}
+#ability .power-kind,#ability small{font:700 11px/1 Barlow;letter-spacing:.07em}
+#ability .power-kind{grid-area:1/2/2/3;text-align:left;color:#d5dcec}
+#ability b{grid-area:2/2/3/4;text-align:left;color:white;letter-spacing:.025em;font:italic 800 clamp(20px,1.7vw,26px)/1 var(--headline);white-space:nowrap}
+#ability kbd{grid-area:2/3/3/4;border:1px solid currentColor;padding:2px 5px;border-radius:4px;font:700 13px/1 Barlow}
+#ability small{grid-area:1/3/2/4;justify-self:end}
+#ability.ready{border-color:var(--color)}
+#ability.active,#ability.pressed{background:var(--accent);color:#080b22}
+#ability:is(.active,.pressed) :is(.power-kind,b){color:inherit}
+#ability:after{content:"";position:absolute;inset:auto auto 0 0;width:var(--fill,100%);height:3px;background:var(--color)}
+#ability.active:after{background:white}
+@media(pointer:coarse),(max-width:740px){
+ #ability{bottom:calc(clamp(53px,12vh,80px) + clamp(103px,min(30vw,28vh),164px) + 26px);gap:3px 5px;min-width:152px;min-height:49px;padding:5px 7px 7px}
+ #ability svg{width:20px;height:20px}
+ #ability .power-kind,#ability small{font-size:10px;letter-spacing:.025em}
+ #ability b{font-size:17px}
+ #ability kbd{font-size:11px}
+}
+@media(max-width:540px){
+ #hud:not(.mobile-controls) #weapons{right:3vw;transform:none}
+ #hud:not(.mobile-controls) #weapons b{display:none}
+}
+@media(max-height:440px){.race-load .load-logo{display:none}.race-load .ability-info{font-size:11px}.race-load .ability-info p{font-size:12px}}
+@media(max-width:640px),(max-height:600px){
+ .garage-skill .ability-info{padding:3px 7px;font-size:11px}
+ .garage-skill .ability-info b{font-size:16px}
+ .garage-skill .ability-info p{font-size:12px}
+ .showroom .detail{gap:1vh}
+ .showroom .details h3{font-size:clamp(20px,5vw,28px)}
+}
+@media(max-height:455px) and (orientation:landscape){
+ .garage-skill .ability-info{display:flex;align-items:center;gap:10px}
+ .garage-skill .ability-info>div{font-size:10px;gap:3px;white-space:nowrap;flex-wrap:wrap;flex:0 0 112px}
+ .garage-skill .ability-info>div span{font-size:9px}
+ .showroom .split{height:calc(100% - 11vh)}
+ .showroom .details h3{font-size:18px}
+ .showroom .details .action{font-size:15px;min-height:30px}
+}
+@media(max-height:620px) and (orientation:portrait){
+ #screen.showroom .detail{overflow-y:auto;touch-action:pan-y}
+ #screen.showroom .stage{min-height:150px}
+}
+.showroom .option{text-transform:uppercase;padding-block:clamp(10px,1.45vh,18px)}
+.showroom .option .swatch{flex:none}
+.showroom .option small{font-size:clamp(10px,.88vw,13px)}
+.skill-chip{display:flex;gap:6px;align-items:center;margin-top:7px;font-size:clamp(12px,1vw,16px);letter-spacing:.04em;color:var(--skill-color)}
+.skill-chip svg{width:1em;height:1em}
+.skill-chip span{font-size:.91em;color:#d3dafa;opacity:.85}
+.option.active .skill-chip,.option.active .skill-chip span{color:var(--ink)}
+@media(max-aspect-ratio:1/1){
+ .showroom .choices{min-height:88px;max-height:100px}
+ .showroom .option{padding:6px 12px}
+ .showroom .option small{margin-top:1px}
+ .skill-chip{margin-top:3px}
+}
+@media(min-aspect-ratio:1/1) and (max-width:880px){
+ .showroom .option .swatch{display:none}
+ .showroom .option{padding-inline:8px}
+ .showroom .option b{font-size:18px}
+ .showroom .option small{font-size:10px}
+}

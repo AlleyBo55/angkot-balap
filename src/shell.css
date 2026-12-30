@@ -1,0 +1,57 @@
+/* Shared finish for menus, route selection, results and driving setup. */
+:root{--yellow:#ffce24;--cyan:#6ee6ef;--pink:#ff6533;--ink:#080f19;--panel:#101925;--muted:#b3c2d1;--line:#c6d9f32b}
+#screen:not(.showroom):not(.exploring){
+ background:linear-gradient(110deg,#060c15fc,#0e1825ee 69%,#080f1aee);
+ padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))
+}
+#screen:not(.showroom) .subheader h2{font-size:clamp(34px,6.7dvh,84px);letter-spacing:-.015em}
+#screen:not(.showroom) .subheader h2:before{height:.69em;width:.12em;transform:skewX(-15deg)}
+#screen:not(.showroom) .option{
+ border:1px solid transparent;border-bottom-color:var(--line);
+ border-radius:2px;background:#a2c6ee08;min-height:48px;
+ transition:background .14s,color .14s
+}
+#screen:not(.showroom) .choices{gap:4px;scrollbar-color:#889aad66 transparent}
+#screen:not(.showroom) .option small{color:var(--muted)}
+#screen:not(.showroom) .option:not(.active) svg{color:#9fbbcf}
+#screen:not(.showroom) .option:hover{background:#a2c6ee1c}
+#screen:not(.showroom) .option.active{color:var(--ink);background:var(--yellow);border-color:var(--yellow)}
+#screen:not(.showroom) .option.active small{color:#20252e}
+#app dialog{
+ background:linear-gradient(125deg,#182433,#0c141f 72%);border:1px solid #b5cdec40;
+ border-top:3px solid var(--yellow);border-radius:5px;box-shadow:0 16px 55px #0006;
+ max-height:calc(100dvh - max(20px,env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+ scrollbar-color:#91a1b977 transparent;scrollbar-width:thin;touch-action:pan-y
+}
+#app dialog::backdrop{background:#020711ce;backdrop-filter:none}
+#app dialog p{color:#c9d4e0}
+#app dialog .setupTitle,#app dialog .radioTitle,#app dialog .lobbyTitle{background:#172231;border-color:var(--line)}
+#app dialog :is(select,input){border-color:#adc4de47;background:#09111c}
+#app dialog :is(.square,.drive-row button),#screen:not(.showroom) .back{
+ border-radius:4px;border:1px solid #d9e9ff38;background:#0c131e;min-height:44px
+}
+#app dialog .drive-row button[aria-pressed=true]{background:#173238;border-color:#8ef6ee70}
+#app dialog .action:before,#screen:not(.showroom) .confirm:before{
+ transform:none;border-radius:0;box-shadow:none;
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)
+}
+#app dialog .primary:before,#screen:not(.showroom) .primary:before{background:var(--yellow)}
+#app dialog .action:hover,#screen:not(.showroom) .action:hover{transform:none}
+#screen .rp-picker .stage{border-radius:5px}
+#screen .rp-tools button{border-radius:4px;min-height:44px}
+#screen .rp-picker .rp-switch{background:#133136;border-color:#70ebdf66;color:#9ff1ef}
+#screen .rp-picker .rp-default{background:#302514;border-color:#ffcd2544}
+#screen .rp-picker .rp-theme{color:var(--cyan)}
+@media(max-height:450px){
+ #screen:not(.showroom):not(.exploring){padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+ #app dialog .action{min-height:44px}
+ #app dialog h2{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ #app .action,#app button,#app dialog{animation:none;transition:none}
+}
+@media(max-width:520px){
+ #screen:not(.showroom) .subheader h2{font-size:clamp(24px,7vw,34px)}
+ #screen:not(.showroom) .subheader .back{padding-inline:12px}
+ #screen:not(.showroom):not(.exploring){padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}
+}

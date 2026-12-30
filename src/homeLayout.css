@@ -1,0 +1,196 @@
+/* Main menu. Keep the van in the open part of the key art. */
+#app{
+ --sprint:url('/art/sprint.jpg');
+ --start-x:max(5.2vw,env(safe-area-inset-left) + 14px);
+ --end-x:max(5.2vw,env(safe-area-inset-right) + 14px);
+ --top:max(env(safe-area-inset-top) + 6px,3.4dvh);
+ --bottom:max(env(safe-area-inset-bottom),1.6dvh);
+ --dock:clamp(86px,13.5dvh,154px)
+}
+#app.midnight,.race-load.midnight{--sprint:url('/art/midnight.jpg')}
+#art{background:linear-gradient(0deg,#050912 0%,#040914cf 9%,transparent 26%),
+ linear-gradient(90deg,#020914ed,#05102085 24%,transparent 53%),
+ linear-gradient(#020815e0,transparent 24%),var(--sprint) center/cover no-repeat,#060a13}
+#app>header{left:var(--start-x);right:var(--end-x);top:var(--top);height:44px}
+#explore{flex:none;min-height:44px;gap:12px;font-size:clamp(12px,.93vw,17px);letter-spacing:.13em}
+#explore strong{color:#ced3dd}
+#explore i{border-radius:1px;width:1.55em;height:1.05em}
+#explore b{color:var(--yellow);letter-spacing:.09em;font-size:.85em}
+#explore:hover,#explore:hover strong{color:var(--yellow)}
+.utilities{gap:clamp(4px,1vw,22px)}
+.utilities #home-tools{display:contents}
+#app header .utilities #home-more{display:none}
+#app header .utilities :is(button,a){
+ padding-inline:7px;display:flex;align-items:center;justify-content:center;
+ font-size:clamp(12px,.86vw,16px);text-decoration:none;letter-spacing:.055em;
+ height:44px;min-width:44px;gap:.62em;color:#f4f6fa;
+ background:none;border:0;border-radius:4px;text-shadow:0 1px 5px #000a
+}
+#app header .utilities #fullscreen{font-size:0}
+#app header .utilities :is(button,a):hover{background:#d3e4ff1a;color:var(--yellow)}
+#app header #audio{order:2}
+#app header #fullscreen{order:3}
+#app header .utilities svg{width:20px;height:20px}
+#home .menu{
+ inset:calc(var(--top) + 52px) auto calc(var(--dock) + var(--bottom)) var(--start-x);
+ width:min(32vw,55dvh);transform:none;display:flex;flex-direction:column;justify-content:center;
+ gap:clamp(12px,4dvh,46px)
+}
+#home h1{position:static;display:flex;width:109%;min-height:0;margin:0 0 0 -7.2%}
+#home h1 img{width:100%;height:100%;object-fit:contain}
+#home nav{width:88%;padding:0;margin:0;position:static;transform:none;flex:none;gap:clamp(7px,1.45dvh,19px)}
+#home .action{
+ width:100%;margin:0;min-height:clamp(50px,7.5dvh,90px);padding:0 8%;gap:.66em;justify-content:flex-start;
+ font-size:clamp(22px,min(2.28vw,3.7dvh),44px);letter-spacing:.014em
+}
+#home .action:before{transform:none;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+#home .primary{min-height:clamp(58px,9dvh,108px);font-size:clamp(27px,min(2.88vw,4.9dvh),54px)}
+#home .primary:before{background:linear-gradient(112deg,#ffdd45 0%,#ffc416 80%);box-shadow:none}
+#start .streaks{transform:skew(-18deg);right:7%;height:48%;top:26%;gap:.12em}
+#start .streaks i{width:.21em}
+#multiplayer:before{background:linear-gradient(115deg,#283340ee,#131b29e6);box-shadow:inset 0 0 0 1px #f0f5ff36}
+#home #midnight{
+ min-height:44px;gap:10px;justify-content:flex-start;padding:0 4% 0 3%;
+ font:700 clamp(12px,min(1.05vw,1.9dvh),17px)/1 Barlow,sans-serif;letter-spacing:.105em;
+ color:#eef2ff;text-shadow:0 2px 4px #030914
+}
+#home #midnight:before{display:none}
+#midnight svg{width:1.42em;height:1.42em}
+#midnight span{display:flex;gap:9px;align-items:center;margin-left:auto;color:#d7e2ed;font-size:.89em}
+#midnight span:after{content:'';display:block;border-radius:18px;width:39px;height:22px;background:radial-gradient(circle at 11px 50%,#fff 6.9px,transparent 7.6px),#45505d}
+#midnight[aria-checked=true] span:after{background:radial-gradient(circle at 28px 50%,#05121a 6.9px,transparent 7.6px),var(--cyan)}
+#midnight[aria-checked=true] :is(span,svg){color:var(--cyan)}
+#home footer{
+ left:var(--start-x);right:var(--end-x);bottom:var(--bottom);height:var(--dock);
+ display:flex;gap:3vw;align-items:center;border-top:1px solid #ebf3ff50
+}
+#home footer>button{position:relative;justify-content:flex-start;min-height:54px;min-width:0;gap:1.1vw;text-align:left}
+#home footer>button:after{content:'';margin-left:.45vw;width:8px;height:8px;transform:rotate(45deg);border:solid var(--yellow);border-width:2px 2px 0 0}
+#home footer :is(#garage,#route):hover b{color:var(--yellow)}
+#home footer small{font-size:clamp(11px,.85vw,16px);letter-spacing:.135em;line-height:1.2;color:#c8d2df}
+#home footer b{margin-top:.26em;font-size:clamp(20px,1.8vw,38px);line-height:1.08}
+#home footer #selectedCar{padding:0;border:none}
+#home-skill{display:flex;align-items:center}
+#home-skill:before{content:'';background:#e8f2ff44;width:1px;height:1em;margin:0 7px 0 11px}
+#selectedCar .swatch{display:none}
+#home .depot-icon svg{color:#fff;width:2.4em;height:2.4em}
+#home #course-trace{width:clamp(52px,5.5vw,93px);height:auto;overflow:visible;fill:none}
+#course-trace polyline{stroke:var(--yellow);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#course-trace circle{fill:#fff;stroke:#111a2b;stroke-width:1.4}
+#course-trace circle:last-child{fill:var(--yellow)}
+#home footer #best{margin-left:auto;gap:1vw;flex:none}
+#best svg{color:var(--yellow)}
+#install-offer{gap:0;border:1px solid #e2ebff40;background:#0a111bbe;border-radius:5px}
+#install-offer button{height:44px;font-size:13px;letter-spacing:.065em;gap:7px}
+#install-offer button:hover{color:var(--yellow)}
+#install-offer svg{width:19px;height:19px;color:inherit;stroke:currentColor;fill:none;stroke-width:2.2}
+#install-app{padding:0 4px 0 14px}
+#install-close{width:44px;color:#c0c8d4}
+#install-offer #install-close svg{width:15px}
+@media (orientation:portrait),(max-width:1180px),(max-height:550px),(pointer:coarse) and (max-width:1366px){
+ #app{--start-x:max(4vw,env(safe-area-inset-left) + 10px);--end-x:max(4vw,env(safe-area-inset-right) + 10px);--top:max(7px,2dvh,env(safe-area-inset-top))}
+ #app header #audio{order:0}
+ #app header .utilities #home-more{display:flex;gap:8px}
+ .utilities #home-tools{
+  display:none;position:absolute;top:calc(100% + 5px);right:0;max-height:calc(100dvh - var(--top) - var(--bottom) - 56px);
+  background:#101823;border:1px solid #a6c5e83d;box-shadow:0 12px 25px #03081599;
+  overflow:auto;touch-action:pan-y;overscroll-behavior:contain;width:min(230px,85vw);padding:6px
+ }
+ #app #home-more[aria-expanded=true]+#home-tools{display:grid}
+ #app header .utilities #home-tools button{justify-content:flex-start;padding-inline:14px;font-size:13px;outline-offset:-3px}
+ #app header .utilities #home-more[aria-expanded=true]{color:var(--yellow)}
+ #home footer{gap:3vw}
+ #home footer #best svg,.depot-icon,#home-skill{display:none}
+ #home #course-trace{width:42px}
+ #home footer b{font-size:clamp(17px,1.9vw,23px)}
+ #home .menu{width:min(37vw,60dvh)}
+ #home nav{width:91%}
+}
+@media(max-width:915px){
+ #home #course-trace,#home footer #best{display:none}
+ #home footer #route{margin-right:auto}
+ #explore strong{display:none}
+}
+@media(orientation:portrait){
+ #app{--start-x:max(5vw,env(safe-area-inset-left) + 9px);--end-x:max(5vw,env(safe-area-inset-right) + 9px);
+ --dock:clamp(60px,10dvh,120px);--bottom:max(8px,env(safe-area-inset-bottom))}
+ #app header .utilities #home-more{font-size:0;padding:0}
+ #app header .utilities{gap:1px}
+ #art{background:linear-gradient(#050b14 14%,#050b14c7 23%,transparent 40%,transparent 51%,#050b14e8 68%,#050b14 76%),
+ var(--sprint) 90% 44%/auto min(87vw,57dvh) no-repeat,#050b14}
+ #home .menu{inset:calc(var(--top) + 54px) var(--end-x) calc(var(--bottom) + var(--dock) + 5px) var(--start-x);width:auto;align-items:center;justify-content:space-between;gap:0}
+ #home h1{width:min(79vw,36dvh);margin:0;max-height:24dvh}
+ #home nav{width:min(100%,620px);background:linear-gradient(0deg,#050b1480,transparent);gap:clamp(6px,1.2dvh,15px);margin-top:auto}
+ #home .action{min-height:clamp(44px,6.45dvh,82px);font-size:clamp(20px,5.55vw,32px);justify-content:center}
+ #home .primary{min-height:clamp(50px,7.75dvh,96px);font-size:clamp(25px,6.95vw,41px)}
+ #home #midnight{min-height:clamp(44px,5.6dvh,72px);font-size:clamp(12px,3vw,17px);padding-inline:3%}
+ #home footer{justify-content:space-between;gap:4vw}
+ #home footer #route{margin:0}
+ #home footer>button{flex:1;justify-content:space-between}
+ #home footer>button:after{width:6px;height:6px;flex:none;margin-right:4px}
+ #home footer b{font-size:clamp(16px,4.35vw,28px);overflow:hidden;text-overflow:ellipsis}
+ #home footer small{font-size:clamp(10px,2.75vw,15px)}
+ #home footer #best,#home footer em,#course-trace,.depot-icon,#home-skill{display:none}
+ #selectedCar,#selectedRoute{min-width:0}
+ #home-tools #install-offer{display:flex;border:0;border-top:1px solid #f0f4ff24}
+ #home-tools #install-app{flex:1}
+}
+@media(orientation:portrait) and (max-width:520px){
+ #app header #guide span,#explore b{display:none}
+ #explore i{display:block}
+ #explore strong{display:inline}
+ #explore{font-size:11px;gap:8px}
+}
+@media(max-width:370px){
+ #explore strong{display:none}
+ #home footer>button:after{display:none}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #app{--top:max(3px,env(safe-area-inset-top));--dock:clamp(54px,15dvh,76px);--bottom:max(2px,env(safe-area-inset-bottom))}
+ #home .menu{top:calc(var(--top) + 44px);width:min(36vw,61dvh);gap:1.2dvh}
+ #home nav{width:100%;gap:1.4dvh}
+ #home .action{min-height:44px;font-size:20px}
+ #home .primary{min-height:clamp(44px,12dvh,62px);font-size:24px}
+ #home #midnight{min-height:44px;padding-inline:4%;gap:6px;font-size:11px;letter-spacing:.05em}
+ #home h1{width:100%;margin-left:-4%;height:min(26dvh,15vw)}
+ #art{background-position:center,center,center,center 55%}
+ #home .depot-icon,#home #course-trace{display:none}
+ #home footer small{font-size:10px}
+ #home footer b{font-size:clamp(16px,2.2vw,21px)}
+ #home footer>button{min-height:44px}
+}
+@media(orientation:landscape) and (max-width:735px){
+ #home footer em,#explore b,#midnight svg,#start .streaks{display:none}
+ #app header .utilities #home-more{font-size:0}
+ #install-app{font-size:0!important;width:44px;padding:0}
+}
+@media(orientation:landscape) and (max-width:516px){
+ #install-close,#home footer>button:after,#home #midnight svg{display:none}
+ #home #midnight{font-size:10px;letter-spacing:0;gap:3px}
+ #home #midnight span{font-size:0;gap:0}
+ #home #midnight span:after{transform:scale(.76)}
+ #home #midnight[aria-checked=true]{color:var(--cyan)}
+ #home .action svg{display:none}
+ #home .action{font-size:17px}
+ #start .streaks{display:none}
+ #app header #guide span{display:none}
+}
+@media(max-height:290px) and (orientation:landscape){
+ #home h1{display:none}
+ #home .menu{top:var(--top);bottom:var(--bottom)}
+ #app>header{justify-content:flex-end}
+ #explore{display:none}
+ #home footer{left:43vw}
+ #home footer #install-offer{display:none}
+ #home footer b{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #home .action:hover{transform:none}
+}
+@media (orientation:landscape) and (max-aspect-ratio:3/2){
+ #art{background-size:cover,cover,cover,auto min(100%,65vw);background-position:center,center,center,center}
+ #home .menu{width:34vw}
+}
+@media (orientation:landscape) and (max-width:605px){
+ #home .menu{width:37vw}
+}

@@ -1,0 +1,148 @@
+/* Let the preview take the space left after the controls, including on
+   phones with display cutouts. The camera observes the stage itself. */
+#screen.showroom{
+ --edge:max(clamp(12px,3vw,58px),(100vw - min(1920px,212dvh))/2);
+ --space:clamp(8px,1.6dvh,22px);
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:var(--space);
+ padding:max(var(--space),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right))
+         max(calc(6px + var(--space)),env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));
+}
+.showroom .subheader{margin:0}
+.showroom .subheader :is(.inspect-traffic,.back){min-height:44px}
+#screen.showroom .split{min-height:0;height:auto;gap:clamp(12px,2vw,44px)}
+#screen.showroom .detail{min-width:0;gap:var(--space)}
+#screen.showroom .stage{min-height:0;min-width:0}
+.showroom .stage canvas{position:absolute;inset:0}
+.showroom .vehicle-model:not(:empty){display:block;margin-top:3px;font-size:clamp(11px,1vw,16px);letter-spacing:.07em}
+.showroom .vehicle-name{min-width:0}
+.showroom .details h3{font-size:clamp(23px,min(3.4vw,4dvh),44px)}
+@media (orientation:landscape) and (min-height:551px){
+ #screen.showroom .split{grid-template-columns:max(215px,27%) minmax(0,1fr)}
+ .showroom .choices{min-height:0;max-height:none}
+}
+/* Allow scrollIntoView to reveal the whole active entry even when the
+   ability description adds another line. Horizontal snapping can trap it. */
+.showroom .choices{overscroll-behavior:contain;scroll-padding:15px}
+.showroom .option{min-width:0}
+.showroom .inspection div{flex-wrap:nowrap;justify-content:center;flex:1;min-width:0;max-width:clamp(480px,41vw,740px)}
+.showroom .inspection button{flex:1 1 auto;padding-inline:5px;min-width:44px;height:44px}
+.showroom .inspection button:nth-last-child(-n+2){flex-grow:0;width:clamp(44px,3vw,60px)}
+.showroom .inspection .label{white-space:nowrap}
+@media(max-width:1010px){
+ .showroom .inspection .label{display:none}
+ .showroom .inspection{justify-content:center}
+}
+.showroom :is(.inspection button,.option,.back,.inspect-traffic){outline-offset:1px}
+.showroom .details .action{min-height:clamp(44px,6dvh,66px);margin:0 8px}
+.showroom .stats small{gap:4px}
+.showroom .stats em{white-space:nowrap}
+.showroom .stats .bar{margin:5px 0 0}
+.showroom .traffic-info{line-height:1.35}
+
+@media (orientation:portrait){
+ #screen.showroom .split{gap:var(--space)}
+ .showroom .choices{max-height:none;min-height:0;gap:8px;overflow-y:hidden;scroll-padding:5px}
+ .showroom .option{padding:9px 12px}
+ .showroom .details{flex-wrap:nowrap}
+ .showroom .details .action{width:auto}
+ .showroom .subheader h2{margin-left:5px}
+}
+
+/* Use a single copy of the model and speed in compact layouts. Keep the
+   ability name and recharge time visible even on unselected vehicles. */
+@media (max-width:700px),(max-height:550px){
+ #screen.showroom{--space:clamp(6px,1.4dvh,13px)}
+ .showroom .subheader :is(.inspect-traffic,.back){padding:0 12px;font-size:12px}
+ .showroom .option{padding:8px 10px}
+ .showroom .option b{font-size:17px;line-height:1.08}
+ .showroom .option small,.showroom .option .swatch{display:none}
+ .showroom .skill-chip{margin-top:4px;gap:4px;font-size:12px;letter-spacing:.015em}
+ .showroom .vehicle-model:not(:empty){display:block;font-size:11px;letter-spacing:.05em}
+ .showroom .details h3{font-size:clamp(19px,5vw,26px)}
+ .showroom .details .action{font-size:clamp(17px,4.6vw,23px);padding:0 .8em}
+ .showroom .inspection{justify-content:center}
+ .showroom .inspection .label{display:none}
+ .showroom .inspection div{gap:clamp(2px,1vw,7px)}
+ .showroom .inspection button{font-size:11px;letter-spacing:.02em;padding-inline:clamp(3px,1vw,9px)}
+ .showroom .stats{gap:3vw}
+ .showroom .stats small{flex-direction:column;align-items:flex-start;font-size:10px;line-height:1.1;letter-spacing:.04em;gap:2px}
+ .showroom .stats em{font-size:13px;letter-spacing:0}
+ .showroom .stats .bar{height:4px}
+ .showroom .ability-info{padding:5px 8px;font-size:12px}
+ .showroom .ability-info b{font-size:18px}
+ .showroom .ability-info p{font-size:13px}
+ .showroom .ability-info>div{gap:2px 5px}
+ .showroom .ability-info>div span{font-size:11px}
+}
+
+@media (orientation:portrait) and (max-width:700px){
+ .showroom .stage{margin-inline:calc(-1 * var(--edge))}
+ .showroom .choices{margin-inline:-5px}
+ .showroom .option{min-height:50px}
+ #screen.showroom .detail{overflow:visible}
+}
+@media (min-width:701px) and (max-width:920px){
+ .showroom .stats small{font-size:11px;letter-spacing:.05em}
+}
+@media (max-width:360px){
+ .showroom .details .action{padding-inline:.55em}
+ .showroom .subheader :is(.inspect-traffic,.back){padding-inline:8px}
+ .showroom .inspection div{gap:2px}
+ .showroom .inspection button{padding-inline:2px}
+ .showroom .ability-info p{font-size:12px}
+}
+@media (orientation:portrait) and (max-height:565px){
+ /* On a short split-screen window allow vertical scrolling above Select. */
+ #screen.showroom .detail{overflow-y:auto;touch-action:pan-y}
+ #screen.showroom .stage{min-height:130px;margin-inline:0}
+}
+
+/* A landscape phone has space beside the vehicle for its skill card.
+   Group it with the scrolling roster so the camera gets the full height
+   above the view controls. Leave the same reading order in the DOM. */
+@media (orientation:landscape) and (max-height:550px){
+ #screen.showroom{
+  --edge:12px;
+  grid-template-columns:clamp(165px,34%,285px) minmax(0,1fr);
+  grid-template-rows:auto minmax(46px,1fr) auto auto auto;
+  overflow-y:auto;touch-action:pan-y;
+  grid-template-areas:"head car" "list car" "power views" "power stats" "power select";
+  column-gap:clamp(8px,1.6vw,18px)
+ }
+ #screen.showroom .split,#screen.showroom .detail{display:contents}
+ .showroom .subheader{grid-area:head;gap:5px}
+ .showroom .subheader h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .showroom .subheader :is(.back,.inspect-traffic){flex:1;margin:0;padding-inline:4px;gap:5px;transition:none}
+ .showroom .choices{grid-area:list;min-height:0;gap:6px;margin-inline:-5px}
+ .showroom .option{min-height:46px;padding:6px 8px}
+ .showroom .garage-skill{grid-area:power;align-self:center}
+ .showroom .garage-skill .ability-info{display:block;padding:4px 6px}
+ .showroom .ability-info>div{white-space:normal}
+ .showroom .ability-info>div span{flex-basis:100%;font-size:11px}
+ .showroom .ability-info p{font-size:12px}
+ .showroom .stage{grid-area:car}
+ .showroom .inspection{grid-area:views}
+ .showroom .stats{grid-area:stats;gap:1.5vw}
+ .showroom .details{grid-area:select;gap:6px}
+ .showroom .details h3{font-size:clamp(18px,2.8vw,24px)}
+ .showroom .details .action{font-size:clamp(17px,2.5vw,22px)}
+}
+@media (orientation:landscape) and (max-height:550px) and (max-width:620px){
+ .showroom .inspection div{gap:2px}
+ .showroom .inspection button{padding-inline:2px}
+}
+
+/* Keep the cabin controls in the same touch row on short phones. */
+.showroom .inspection button[hidden]{display:none}
+@media(max-width:390px),(max-height:490px){
+ .showroom .inspection button{min-width:0;padding-inline:3px}
+}
+
+/* At narrow widths, distribute space according to the label length.
+   Outside and Aisle replace Full and Rear when the cabin is open. */
+@media(max-width:390px),(orientation:landscape) and (max-width:680px){
+ .showroom .inspection button{min-width:0;padding-inline:2px;letter-spacing:0}
+ .showroom .inspection button:nth-last-child(-n+2){width:36px}
+ .showroom .details{gap:5px}
+ .showroom .details .action{margin-left:2px}
+}

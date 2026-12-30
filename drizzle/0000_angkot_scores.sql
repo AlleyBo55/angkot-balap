@@ -1,0 +1,10 @@
+CREATE TABLE angkot_scores (
+  route TEXT NOT NULL,
+  driver_key TEXT NOT NULL,
+  name TEXT NOT NULL,
+  car INTEGER NOT NULL CHECK (car BETWEEN 0 AND 11),
+  ms INTEGER NOT NULL CHECK (ms>0),
+  place INTEGER NOT NULL CHECK (place BETWEEN 1 AND 6),
+  finished_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (route,driver_key)
+);

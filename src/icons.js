@@ -1,0 +1,26 @@
+const icons={
+ vortex:'<path d="M3 5q7-4 17-1c6 4-8 7-14 5-4-1 1-5 8-3M4 12q5 3 14-1m-12 5q6 1 10-1m-7 5 4-1-3 3"/>',
+ mines:'<path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>',
+ ram:'<path d="m3 4 8 8-8 8m9-16 8 8-8 8" stroke-width="4"/>',
+ camera:'<path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/>',
+ skill:'<path d="m12 2 2.9 6.9L22 12l-7.1 3.1L12 22l-2.9-6.9L2 12l7.1-3.1z" fill="currentColor"/><path d="M18 3v4m-2-2h4M5 17v4m-2-2h4"/>',
+ music:'<path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/>',
+ play:'<path d="m6 3 15 9-15 9z" fill="currentColor"/>',
+ next:'<path d="m5 5 11 7-11 7z" fill="currentColor"/><path d="M19 5v14" stroke-width="3"/>',
+ rocket:'<path d="M6 13 14 5c2-2 5-2 7-2 0 2 0 5-2 7l-8 8zm3-3-4-1-3 4h4m8 2 1 4-4 3v-4M6 17l-3 3m5-1-2 2"/><circle cx="15.5" cy="8.5" r="1.6"/>',
+ settings:'<path d="M3 6h9m5 0h4M3 12h4m5 0h9M3 18h10m5 0h3"/><circle cx="14.5" cy="6" r="2.5"/><circle cx="9.5" cy="12" r="2.5"/><circle cx="15.5" cy="18" r="2.5"/>',
+ car:'<path d="m4 10 2-5h12l2 5m-18 0h20v8H2zM4 18v2m16-2v2M6 14h2m8 0h2M1 8l3 2m16 0 3-2"/>',
+ flag:'<path fill="currentColor" stroke="none" d="M3 2h18v13H5v7H3zm2 2v3h3.5V4zm7 0v3h3.5V4zM8.5 7v3H12V7zm7 0v3H19V7zM5 10v3h3.5v-3zm7 0v3h3.5v-3z" fill-rule="evenodd"/>',
+ route:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h9a3 3 0 0 0 0-6H6a3 3 0 0 1 0-6h9"/>',
+ pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+ trophy:'<path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H2q0 7 6 7m9-7h5q0 7-6 7m-4 2v5m-5 2h10m-8-1h6"/>',
+ expand:'<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>',
+ pad:'<path d="M8 5h8c3 0 4 2 5 6l1 6q-1 4-5 1l-2-3H9l-2 3q-4 3-5-1l1-6q1-6 5-6Z"/><path d="M6 10.5h4M8 8.5v4m7-2h.1m2.5-2h.1"/>',
+ sound:'<path d="M3 9h4l5-5v16l-5-5H3Zm13-1q4 4 0 8m3-11q6 7 0 14"/>',
+ mute:'<path d="M3 9h4l5-5v16l-5-5H3Zm13 1 5 5m0-5-5 5"/>',
+ pause:'<path stroke-width="4" d="M8 5v14m8-14v14"/>',
+ bolt:'<path fill="currentColor" d="m14 2-11 12h7l-1 8 12-13h-8z"/>',
+ back:'<path d="M21 12H3m8-8-8 8 8 8"/>',
+ close:'<path d="m5 5 14 14M19 5 5 19"/>'
+}
+export const icon=name=>'<svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+icons[name]+'</svg>'

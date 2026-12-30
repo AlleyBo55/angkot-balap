@@ -1,0 +1,205 @@
+/* Race telemetry only. The simulation owns each meter and hudLayout keeps
+   the touch rectangles inside the device's safe area. */
+#hud{
+ --ink:#0c1119;
+ --yellow:#ffce24;
+ --cyan:#56ebdc;
+ --orange:#ff6533;
+ --panel:rgba(11,17,26,.91);
+ --readout:0 1px 3px #070c15a6;
+ --cut:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);
+ color:#fffcf5;
+ font-variant-numeric:tabular-nums
+}
+#hud::before{
+ content:"";position:absolute;inset:0 0 auto;height:clamp(85px,19vh,215px);
+ pointer-events:none;background:linear-gradient(#060d187d,transparent)
+}
+#hud .raceTop{filter:none;text-shadow:none}
+#hud .raceTop>div:first-child{
+ display:flex;align-items:baseline;gap:.32em;
+ background:var(--panel);color:#f0f2f5;line-height:1;
+ padding:0 .93em 0 0;clip-path:var(--cut);white-space:nowrap
+}
+#hud #place{
+ display:inline-flex;justify-content:center;align-items:center;
+ width:1.18em;line-height:1.05;padding:0 .1em .06em 0;
+ background:var(--yellow);clip-path:var(--cut);
+ color:var(--ink);letter-spacing:-.025em;text-shadow:none
+}
+#hud:not(.mobile-controls) .raceTop>div:first-child{position:relative;min-width:6.7em}
+#hud:not(.mobile-controls) .raceTop small{
+ position:absolute;left:calc(3.15 * var(--place-size));top:.62em;
+ font:700 .49em/1 Barlow,sans-serif;letter-spacing:.115em;color:#b9c5cd
+}
+#hud:not(.mobile-controls) .raceTop{
+ --place-size:clamp(19px,1.65vw,31px);
+ left:3vw;right:3vw;top:clamp(16px,3.6vh,46px);font-size:var(--place-size)
+}
+#hud .timeline{
+ --slant:9px;
+ background:linear-gradient(100deg,#0b111aeb,#0b111ab8 54%,#0b111ae8);
+ clip-path:polygon(var(--slant) 0,100% 0,calc(100% - var(--slant)) 100%,0 100%);
+ letter-spacing:.014em
+}
+#hud .timeline>div:first-child{padding:.35em .88em .43em;gap:.45em}
+#hud .timeline .bar{height:5px;transform:none;margin:0;background:#c8d8e236}
+#hud .timeline #progress{background:var(--yellow)}
+#hud #left{color:var(--yellow)}
+#hud #rival{font-size:.77em;text-shadow:none;letter-spacing:0}
+#hud #rival.closing{color:#ff9777}
+#hud #pause{
+ background:var(--panel);border:none;box-shadow:none;border-radius:4px;
+ color:#fff;transition:background .13s,color .13s
+}
+#hud #pause svg{width:19px;height:19px}
+#hud #pause:is(:hover,:active){background:var(--yellow);color:var(--ink)}
+#hud #skip-track{background:var(--panel);border-radius:4px}
+#hud #skip-track:active{background:#193b42}
+#hud .navigation{letter-spacing:.006em;text-shadow:var(--readout)}
+#hud .navigation .street{
+ width:fit-content;max-width:100%;background:linear-gradient(100deg,#0b111ae8,#0b111aab);
+ padding:.36em .88em .4em .5em;clip-path:var(--cut)
+}
+#hud .navigation .maneuver{
+ border-radius:0;background:linear-gradient(100deg,#0b111af5,#0b111ac9);
+ clip-path:var(--cut)
+}
+#hud .navigation .maneuver.urgent{color:#ff885a}
+#hud .navigation .maneuver svg,#hud .navigation .street svg{flex-shrink:0}
+
+/* Warning priority and countdown stay above the van's roof. */
+#hud #incoming{
+ --warning-color:var(--orange);border:0;box-shadow:none;
+ background:linear-gradient(100deg,#231716f5,#100f17f5);
+ color:#fff;text-shadow:none;padding:.42em 1.26em .6em;
+ clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)
+}
+#hud #incoming strong{color:#ff865e;letter-spacing:.02em}
+#hud #incoming.clear{--warning-color:var(--cyan);background:#081f25f5}
+#hud #incoming.clear strong{color:var(--cyan)}
+#hud #incoming i{height:4px}
+#hud #targetLock:not(.friend){color:var(--orange)}
+#hud #targetLock:not(.friend) span{
+ border:0;border-radius:2px;padding:3px 7px;background:var(--panel);
+ font-weight:800;letter-spacing:.015em
+}
+#hud #message{
+ color:#fff9ea;line-height:.91;letter-spacing:-.045em;
+ -webkit-text-stroke:0;text-shadow:.035em .042em 0 var(--ink);
+ filter:drop-shadow(0 2px 8px #09112080);
+ pointer-events:none
+}
+#hud #message:not(:empty)::after{
+ content:"";position:absolute;left:-.1em;right:-.12em;bottom:-.13em;height:.06em;
+ transform:skewX(-27deg);background:var(--yellow);box-shadow:.025em .025em #0c1119
+}
+#hud #message.green{color:#90ffe2}
+#hud #message.green::after{background:var(--cyan)}
+#hud #bonus:not(:empty){
+ filter:none;color:var(--yellow);text-shadow:var(--readout);letter-spacing:.025em;
+ padding:.18em .84em .28em;
+ background:linear-gradient(100deg,transparent,#0b111ae8 12%,#0b111ae8 88%,transparent)
+}
+#hud #bonus[data-mode]:not([data-mode=""]){color:var(--tone);padding-bottom:.4em}
+#hud .driver-tag{background:var(--panel);border-radius:1px}
+
+/* Hardware keys use a common compact legend. */
+#hud:not(.mobile-controls) :is(#weapons button,#ability,#nos){
+ background:var(--panel);box-shadow:none;border:none;
+ border-radius:4px;font-variant-numeric:tabular-nums
+}
+#hud:not(.mobile-controls) #weapons{right:3vw;gap:4px}
+#hud:not(.mobile-controls) #ability{left:3vw}
+#hud:not(.mobile-controls) #ability:not(.active,.pressed) .power-kind{color:#bac4d1}
+#hud:not(.mobile-controls) #weapons button{color:#cad4dc}
+#hud:not(.mobile-controls) #weapons button.ready{color:white}
+#hud:not(.mobile-controls) #weapons button.locked{color:var(--color)}
+#hud #weapons #rocket{--color:#ff8455}
+#hud #weapons #horn{--color:var(--cyan)}
+#hud:not(.mobile-controls) :is(#ability,#weapons,#nos) kbd{
+ font:700 12px/1.1 Barlow,sans-serif;border:0;border-radius:2px;
+ padding:3px 6px;background:#e3e9ee;color:var(--ink);text-shadow:none
+}
+#hud:not(.mobile-controls) #gear{
+ background:var(--yellow);color:var(--ink);border:0;
+ transform:skew(-9deg);border-radius:2px;padding:.1em .45em;text-shadow:none
+}
+#hud #speed{letter-spacing:-.035em}
+#hud .meter .unit{letter-spacing:.12em}
+#hud:not(.mobile-controls) #nos kbd{background:var(--tone)}
+#hud:not(.mobile-controls) #nos:is(.firing,.pressed){background:#035950}
+#hud:not(.mobile-controls) #ability:is(.active,.pressed),
+#hud:not(.mobile-controls) #weapons button.pressed{background:var(--color);color:var(--ink)}
+#hud .burstBars i{
+ border:none;background:linear-gradient(90deg,var(--yellow) var(--full),#253046cf var(--full));
+ box-shadow:0 1px 2px #05091bc2
+}
+#hud #skill.firing .burstBars i{background:linear-gradient(90deg,var(--orange) var(--full),#253046cf var(--full))}
+#hud #turbo{color:var(--cyan);text-shadow:var(--readout)}
+#hud #turbo i{background:linear-gradient(to right,var(--cyan) var(--spool,0%),#172436 var(--spool,0%))}
+#hud #damage.heavy{color:#ff956c}
+
+@media(min-width:960px) and (min-height:570px){
+ #hud:not(.mobile-controls) #time::before{
+   content:"Time";font:700 .52em/1 Barlow,sans-serif;color:#cdd4dd;
+   letter-spacing:.1em;padding-right:.72em;vertical-align:middle
+ }
+ #hud:not(.mobile-controls) #left::after{
+   content:"";display:inline-block;width:.8em;height:.59em;margin-left:.42em;
+   transform:skew(-12deg);background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/.4em .4em
+ }
+}
+
+/* Keep hudLayout's physical touch extents intact. No clipped hit targets. */
+#hud.mobile-controls .hud-safe{
+ --button-fill:linear-gradient(156deg,#192333ed,#0b101aed);
+ --shadow:0 1px 3px #040916
+}
+#hud.mobile-controls .raceTop>div:first-child{
+ --cut:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%);
+ font-size:.92em;padding-right:.71em;gap:.24em
+}
+#hud.mobile-controls #place{padding:.05em .08em .09em 0}
+#hud.mobile-controls .timeline{--slant:6px}
+#hud.mobile-controls .timeline>div:first-child{padding:.36em .72em .41em;gap:3px}
+#hud.mobile-controls .timeline .bar{height:4px}
+#hud.mobile-controls #incoming{padding:5px 13px 8px}
+#hud.mobile-controls .meter{filter:none;text-shadow:var(--shadow)}
+/* Short displays must fit the turbo and damage readouts below Pause. */
+#hud.mobile-controls.midnight-race .meter{
+ justify-content:flex-start;padding-top:4px
+}
+#hud.mobile-controls #speed{font-size:2.67em}
+#hud.mobile-controls :is(#ability,#weapons button,#touch button){
+ background:var(--button-fill);border:0;border-radius:clamp(5px,1.1vmin,9px);
+ box-shadow:inset 0 1px #ffffff24,0 2px 2px #080c1459
+}
+#hud.mobile-controls #touch .steering button{background:linear-gradient(160deg,#1f2b40ed,#0c121cee)}
+#hud.mobile-controls #touch .steering svg{stroke-width:3;stroke-linecap:square;stroke-linejoin:miter}
+#hud.mobile-controls #touch [data-key=ArrowUp]{background:var(--yellow);color:var(--ink)}
+#hud.mobile-controls #touch [data-key=ArrowDown]{background:#c63e20f2;color:#fff}
+#hud.mobile-controls #touch #touch-nos{color:var(--cyan);background:#05292fee}
+#hud.mobile-controls #touch #touch-nos.charged{background:var(--yellow);color:var(--ink)}
+#hud.mobile-controls #touch #touch-nos.charged::after{background:#8c5220}
+#hud.mobile-controls #touch #touch-nos.charged i{background:var(--orange)}
+#hud.mobile-controls #touch button:active{transform:translateY(1px)}
+#hud.mobile-controls :is(#touch button,#weapons button,#ability).pressed{
+ background:var(--yellow)!important;color:var(--ink)!important;
+ box-shadow:inset 0 2px 5px #7a440055;transform:translateY(1px)
+}
+#hud.mobile-controls #touch [data-key=ArrowUp].pressed{background:#fff2a9!important}
+#hud.mobile-controls #touch [data-key=ArrowDown].pressed{background:var(--orange)!important}
+#hud.mobile-controls #ability.active{background:var(--accent);color:var(--ink)}
+#hud.mobile-controls #ability small{letter-spacing:.035em}
+#hud.mobile-controls .navigation .street{padding:.29em .79em .33em .42em}
+#hud.mobile-controls .navigation .maneuver{padding-right:.84em}
+@media(max-width:480px){
+ #hud.mobile-controls .raceTop>div:first-child{font-size:.85em}
+ #hud.mobile-controls #rival.lead-gap{font-size:.72em}
+}
+@media(max-height:450px) and (orientation:landscape){
+ #hud.mobile-controls #bonus:not(:empty){padding:.19em .53em .24em;font-size:14px}
+ #hud.mobile-controls .navigation{gap:2px}
+ #hud.mobile-controls .navigation .street{padding-block:.18em}
+}

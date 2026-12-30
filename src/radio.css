@@ -1,0 +1,72 @@
+#radio-open{font-size:13px;padding:0 14px;letter-spacing:.06em}
+#radio-open svg,#radio-open.on-air,#paused-radio{color:var(--cyan)}
+#radio-open.on-air{border-color:var(--cyan)}
+#paused-radio{margin-left:auto;padding:8px 12px;font:700 13px Barlow;border-radius:6px;border:1px solid #819acc70}
+#dialog h2:has(#paused-radio){display:flex;align-items:center}
+#skip-track{position:absolute;right:56px;top:0;height:44px;max-width:min(22vw,256px);gap:7px;color:var(--cyan);font:700 12px Barlow;background:#050c20c4;padding:6px 10px;border-radius:6px}
+#skip-track span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+#radio{width:min(500px,94vw);padding:clamp(16px,3vh,28px);overscroll-behavior:contain;scrollbar-width:thin;background:linear-gradient(145deg,#18264e,#080e26 60%);--accent:var(--cyan)}
+#radio[data-tone="1"]{--accent:#ffad57}
+#radio[data-tone="2"]{--accent:#ffa0dd}
+.radio-head,.radio-track,.radio-desk,.radio-desk label,.radio-source,.radio-seek,#yt-actions,#video-deck form>div{display:flex;align-items:center;gap:10px}
+.radio-head,#yt-actions{justify-content:space-between}
+#radio h2{font-size:clamp(32px,5vh,44px);margin:0}
+.radio-source{margin:15px 0;gap:0;background:#050c21;border-radius:6px;padding:4px}
+.radio-source button{font-size:12px;letter-spacing:.07em;flex:1;height:37px;border-radius:4px;color:#bac6ee}
+.radio-source button[aria-pressed=true]{background:#263a65;color:white}
+.radio-track{gap:18px;margin:17px 0 8px}
+.radio-track h3{font-size:clamp(25px,7.8vw,37px);margin:4px 0;line-height:1.05}
+.radio-track small{color:var(--accent);font-size:11px;letter-spacing:.13em;line-height:1.35}
+.sleeve{width:clamp(62px,17vw,80px);aspect-ratio:1;flex:none;position:relative;overflow:hidden;background:linear-gradient(125deg,#0c1d3e,var(--accent));border-radius:6px;box-shadow:inset 0 0 0 1px #fff3}
+.sleeve i{position:absolute;inset:9% -28% 9% 46%;border-radius:50%;background:radial-gradient(circle,#050b1c 5%,var(--accent) 6% 21%,#02091b 22% 25%,transparent 26%),repeating-radial-gradient(circle,#071029 0 2px,#223254 3px 4px)}
+.sleeve b{position:absolute;left:5%;bottom:-6%;font:italic 800 44px/1 var(--headline);text-shadow:2px 2px #060a22}
+.radio-seek{font:700 12px Barlow;color:#c6d6ee;font-variant-numeric:tabular-nums}
+#radio input[type=range]{min-width:0;width:100%;margin:0;flex:1;height:32px;accent-color:var(--accent);cursor:pointer;touch-action:none}
+.radio-desk{gap:5px}
+.radio-desk button{width:42px;height:44px;color:white;border-radius:50%}
+#radio-play{width:48px;height:48px;background:var(--yellow);color:var(--ink)}
+#radio-prev svg{transform:rotate(180deg)}
+.radio-desk label{color:#bdcdeb;max-width:42%;min-width:68px;margin-left:auto;gap:6px;flex:1}
+#radio-volume{max-width:150px}
+.radio-list{margin-top:15px;border-top:1px solid #687da84d}
+.radio-list button{width:100%;gap:14px;padding:0 10px;color:#becce6;border-bottom:1px solid #687da84d;min-height:48px;font-size:13px;font-variant-numeric:tabular-nums}
+.radio-list b{font:italic 800 clamp(17px,5vw,22px) var(--headline);letter-spacing:.03em;margin-right:auto;text-align:left}
+.radio-list button:hover{background:#fff1}
+.radio-list button[aria-current=true]{box-shadow:inset 3px 0 0 var(--accent);color:var(--accent);background:#31467355}
+#radio p{font-size:14px;margin:12px 0 0}
+#radio p:empty{display:none}
+#video-deck form label{display:block;font-size:15px;margin:18px 0 7px}
+#yt-list{min-width:0;flex:1;padding:10px 8px;color:white;border:1px solid #6577a1;background:#050d23;border-radius:5px;font:16px Barlow;user-select:text;touch-action:auto}
+#video-deck button,#yt-actions a{font-size:12px;letter-spacing:.03em;color:var(--cyan);padding-block:12px}
+#video-deck form button{background:var(--yellow);color:var(--ink);padding-inline:14px;border-radius:6px;min-height:42px}
+#yt-frame iframe{border:none;display:block;width:100%;min-width:200px;min-height:200px;aspect-ratio:16/9;margin-top:12px}
+@media(max-width:1100px),(max-height:560px){#radio-open{padding:0;font-size:0;gap:0}}
+@media(max-width:840px){#skip-track{display:none}}
+@media(max-width:460px){.utilities{gap:3px}.utilities button,#settings,#controls,#scores{min-width:31px}.location span{font-size:0}.location span:after{content:'Kalimalang';font-size:11px}}
+@media(max-width:350px){.location i{display:none}.utilities button,#settings,#controls,#scores{min-width:30px}.utilities svg{width:18px}}
+@media(max-height:540px){#radio{padding-block:13px}.radio-track{margin-top:6px}.radio-source{margin-block:8px}.sleeve{width:58px}.radio-list{margin-top:8px}.radio-list button{min-height:39px}.radio-head .square{height:36px}.radio-track h3{font-size:26px}}
+.radio-help{border-top:1px solid #6b81ad60;margin-top:14px}
+.radio-help summary{padding-top:13px;cursor:pointer;color:#8be5ff;font:700 15px/1.35 Barlow,sans-serif}
+#radio .radio-help p{font:500 15px/1.42 Barlow,sans-serif;color:#dae3f9}
+.radio-help strong{color:#fff}
+#video-deck #yt-clear{font-size:12px;color:#ffbcb5;min-height:42px}
+#yt-actions{flex-wrap:wrap}
+
+#radio[data-tone="3"]{--accent:#ffb851}
+#radio[data-tone="4"]{--accent:#95aaff}
+#radio[data-tone="5"]{--accent:#78f5be}
+#radio[data-tone="6"]{--accent:#ff976e}
+#radio[data-tone="7"]{--accent:#fbe882}
+#radio[data-tone="8"]{--accent:#d79aff}
+.radio-list{position:relative;max-height:clamp(164px,36dvh,374px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+.radio-list button{min-height:58px;text-align:left}
+.radio-list button>span:first-child{font-weight:700}
+.radio-list button>span:last-child{font-weight:500}
+.radio-list button small{display:block;font:600 12px/1.4 Barlow,sans-serif;letter-spacing:.03em;color:#b9c8e7}
+.radio-list .route-song small{color:var(--accent)}
+.radio-list .route-song small:before{content:'♪  '}
+.radio-list button:focus-visible{outline-offset:-3px}
+.rp-picker h3 .rp-theme{display:flex;align-items:center;gap:6px;font:700 14px/1.3 Barlow,sans-serif;letter-spacing:.03em;color:var(--cyan);margin-top:3px}
+.rp-theme svg{width:16px;height:16px}
+@media(max-height:600px),(max-width:560px){.rp-picker h3 .rp-theme{display:none}}
+@media(max-height:540px){.radio-list{max-height:none}.radio-list button{min-height:50px}}

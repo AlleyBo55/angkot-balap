@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1019">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src blob: data:">
+<title>Angkot Balap · Hunyuan 3D garage</title>
+<style>
+@font-face{font-family:Barlow;font-weight:700;src:url(data:font/woff2;base64,@BODY@)}
+@font-face{font-family:Condensed;font-style:italic;font-weight:800;src:url(data:font/woff2;base64,@DISPLAY@)}
+:root{color-scheme:dark;--gold:#ffd022;--muted:#b7c4d3;--edge:clamp(12px,3.3vmin,46px);--gap:clamp(8px,1.4vmin,20px);--cond:Condensed,Impact,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:white;font:700 16px/1.1 Barlow,sans-serif;background:#0a1019;user-select:none;-webkit-user-select:none}
+main{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
+ background:radial-gradient(ellipse 71% 52% at 50% 50%,#738497,#425162 40%,#192332 79%,#0a111d 110%);
+ padding:max(env(safe-area-inset-top),var(--edge)) max(env(safe-area-inset-right),var(--edge)) max(env(safe-area-inset-bottom),var(--edge)) max(env(safe-area-inset-left),var(--edge))}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+header,footer,.brand,.switches,.bar,.title,.metric,dl{display:flex;align-items:center;gap:var(--gap)}
+header,footer{position:relative;justify-content:space-between;pointer-events:none}
+footer{display:grid;grid-template-columns:1fr auto 1fr}
+.title>img{width:clamp(90px,15vmin,185px);flex:none}
+.title{min-width:0;flex:1}
+.brand{min-width:0;flex-direction:column;align-items:flex-start;gap:4px}
+.kicker,dt,.hint{font-size:clamp(12px,1.55vmin,16px);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.kicker{display:flex;align-items:center;gap:8px}
+.kicker b{font:inherit;color:var(--gold)}
+.kicker i{height:12px;width:2px;transform:skew(-18deg);background:#637188}
+.select{position:relative;display:flex;align-items:center;gap:12px;max-width:100%;min-height:44px}
+h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:italic 800 clamp(26px,5.1vmin,64px)/1.08 var(--cond);text-transform:uppercase;padding-right:.07em}
+h1 span{color:var(--gold);margin-right:.22em}
+select{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0;font:700 16px Barlow,sans-serif}
+.select>svg{color:var(--gold);flex:none}
+.select:focus-within,button:focus-visible,canvas:focus-visible{outline:2px solid #68e9ed;outline-offset:3px}
+canvas:focus-visible{outline-offset:-3px}
+.bar{border:1px solid #c9dbf33c;background:#0a131fda;box-shadow:0 3px 12px #0002;border-radius:6px;overflow:hidden;gap:0}
+button,select{pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{font:italic 800 clamp(16px,2.3vmin,22px)/1 var(--cond);background:none;color:#f1f4f9;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.4em;
+ border:none;min-width:44px;min-height:44px;padding:0 clamp(12px,1.9vmin,25px);text-transform:uppercase;letter-spacing:.02em}
+button:focus-visible{outline-offset:-3px}
+button+button{border-left:1px solid #dcecff25}
+button:hover{background:#36455b}
+button[aria-pressed=true]{color:#141720;background:var(--gold)}
+button:active{filter:brightness(.82)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#frame{flex:1;pointer-events:none;position:relative}
+#message{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;background:#0d1627ee;padding:12px 18px;border-radius:5px;width:max-content;max-width:90%}
+#message:empty{display:none}
+dl{margin:0;gap:clamp(18px,3.4vmin,50px)}
+dt{letter-spacing:.07em}
+dd{margin:2px 0 0;font:italic 800 clamp(23px,3.5vmin,42px)/1 var(--cond);font-variant-numeric:tabular-nums}
+.metric{justify-content:flex-end;gap:16px}
+.hint{font-size:13px;letter-spacing:.04em}
+#zoom button{padding:0;min-width:clamp(44px,6vmin,54px)}
+#angles{justify-self:center}
+#angles button[aria-pressed=true]{background:#364052;color:#ffdc57;box-shadow:inset 0 -3px var(--gold)}
+@media(max-width:1080px){.hint{display:none}}
+@media(max-width:850px){
+ .switches svg{display:none}button{padding:0 12px}
+ .brand{gap:0}
+}
+@media(max-width:710px) and (min-height:481px){
+ header{flex-wrap:wrap;row-gap:12px}
+ .switches{width:100%}.switches .bar{flex:1}.switches button{flex:1}
+ footer{grid-template-columns:1fr auto;row-gap:12px}
+ #angles{grid-row:2;grid-column:span 2;width:100%}#angles button{flex:1}
+ dl{gap:14px}dd{font-size:24px}
+}
+@media(max-width:380px){.title>img{width:72px}.kicker{font-size:11px;gap:5px}dl{gap:10px}dt{font-size:11px}dd{font-size:22px}}
+@media(max-height:480px){
+ :root{--edge:8px;--gap:7px}
+ header{align-items:center}.title>img,.hint,.switches svg{display:none}
+ .kicker{font-size:11px;letter-spacing:.04em;gap:6px}.kicker i{height:9px}
+ .brand{gap:0}h1{font-size:23px}.select{gap:3px;min-height:30px}.select>svg{width:16px}
+ button{padding:0 9px;font-size:15px}
+ dl{gap:10px}dt{font-size:11px;letter-spacing:.02em}dd{font-size:20px}
+}
+@media(max-width:520px) and (max-height:480px){
+ .kicker{letter-spacing:0}.kicker b{font-size:11px}
+ .switches{gap:4px}.switches button{padding:0 4px;min-width:44px}
+ footer{grid-template-columns:auto 1fr auto}
+ #angles button{padding:0 5px;min-width:44px}
+ #zoom button{min-width:44px}
+}
+@media(max-width:475px) and (max-height:480px){
+ header{display:grid;grid-template-columns:1fr auto}
+ .switches{display:grid;grid-template-columns:1fr 1fr;grid-column:span 2}
+ header .title{grid-column:span 2}.brand{width:100%;flex-direction:row;justify-content:space-between;align-items:center}
+ .kicker{flex-direction:column;align-items:flex-start;gap:1px;white-space:nowrap}.kicker i{display:none}.switches button{flex:1}
+ footer{grid-template-columns:1fr auto}
+ #angles{grid-row:2;grid-column:span 2;width:100%}#angles button{flex:1}
+}
+</style>
+</head>
+<body>
+<main>
+ <canvas tabindex="0" aria-label="3D vehicle. Drag to orbit and pinch or scroll to zoom. Use the arrow keys to rotate and Home to reset."></canvas>
+ <header>
+  <div class="title">
+   <img src="data:image/svg+xml;base64,@LOGO@" alt="Angkot Balap">
+   <div class="brand">
+    <div class="kicker"><b>Hunyuan 3D</b><i></i>Local study</div>
+    <div class="select">
+      <h1></h1>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+      <select id="vehicle" aria-label="Choose a vehicle"></select>
+    </div>
+   </div>
+  </div>
+  <div class="switches">
+   <div class="bar" id="layout" role="group" aria-label="Layout">
+    <button aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11l3-6h12l3 6v7H3zM3 11h18M6 14h2m8 0h2M5 18v2m14-2v2"/></svg>Single</button>
+    <button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12l7-4 7 4-7 4zM2 16l7 4 7-4M8 5l6-3 8 4-5 3m1 4 4-3"/></svg>Fleet</button>
+   </div>
+   <div class="bar" id="finish" role="group" aria-label="Material">
+    <button aria-pressed="true">PBR</button>
+    <button aria-pressed="false">Clay</button>
+   </div>
+  </div>
+ </header>
+ <div id="frame"><div id="message" role="status">Loading vehicle…</div></div>
+ <footer>
+  <dl>
+   <div><dt>Instances</dt><dd id="copies">–</dd></div>
+   <div><dt>Triangles</dt><dd id="tris">–</dd></div>
+  </dl>
+  <div class="bar" id="angles" role="group" aria-label="Camera angle">
+   <button aria-pressed="true">3/4</button><button aria-pressed="false">Front</button><button aria-pressed="false">Side</button><button aria-pressed="false">Rear</button>
+  </div>
+  <div class="metric">
+   <span class="hint">Drag to orbit</span>
+   <div id="zoom" class="bar" role="group" aria-label="Zoom">
+    <button aria-label="Zoom out"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button aria-label="Reset camera"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3m0 6h6m-6 0a9 9 0 1 1 1.9 9"/></svg></button>
+    <button aria-label="Zoom in"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+   </div>
+  </div>
+ </footer>
+</main>

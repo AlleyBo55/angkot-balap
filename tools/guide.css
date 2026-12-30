@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffce24;--aqua:#8de9e3;--edge:#9fbce42f;background:#090e16;color:#f4f6fa;font:16px/1.55 system-ui,sans-serif}
+body{margin:0 auto;padding:0 max(5vw,env(safe-area-inset-left)) 36px;max-width:1340px}
+header,nav,article,.grid,figcaption{display:flex;align-items:center;justify-content:space-between;gap:1.3rem}
+header{min-height:86px;border-bottom:1px solid var(--edge)}
+a{color:inherit;text-underline-offset:.2em}
+a:hover,span,small{color:var(--gold)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}
+h1,h2,h3,.brand,.cards b{font:italic 800 clamp(37px,5vw,70px)/1.06 Impact,'Arial Narrow',system-ui,sans-serif;letter-spacing:.003em;text-transform:uppercase;margin:0 0 .44em;text-wrap:balance}
+.brand{margin:0;font-size:clamp(19px,2.4vw,30px)}
+.brand,nav a,.cards a,.link,.cta{text-decoration:none}
+small,.eyebrow,figcaption,header nav,.jump,.cta,.link{font:800 13px/1.4 system-ui;letter-spacing:.055em;text-transform:uppercase}
+.eyebrow,main>h1{margin-top:3rem}
+small{display:block;margin-bottom:.8rem}
+h2{font-size:clamp(32px,4vw,54px)}
+h3{font-size:clamp(22px,3.2vw,34px);margin:1em 0 .4em}
+p{max-width:64ch;color:#c1cede;margin:.4em 0 1em}
+p strong{color:white}
+section{padding:clamp(24px,4vw,58px) 0}
+.hero{padding:clamp(32px,6vw,95px) 4vw;margin-inline:-4vw;background:linear-gradient(90deg,#090e16 0%,#090e16f0 25%,#090e1699 59%,transparent),linear-gradient(0deg,#090e16,transparent 20%),url('/art/midnight.jpg') 70% 50%/cover}
+.hero p,.hero h1{max-width:55%}
+.cta,.link{display:inline-flex;align-items:center;min-height:46px}
+.cta{background:var(--gold);padding:.8em 1.2em;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%);color:#07101c}
+.cta:hover{background:#ffe266;color:#000}
+.link{color:var(--aqua);margin:0 1.2em;text-wrap:balance}
+article{padding:1.6rem 0;border-top:1px solid var(--edge);gap:1rem}
+article h3{margin:0 0 .45em}
+article .link{flex:none;margin:0}
+.jump{justify-content:flex-start;gap:.5em;flex-wrap:wrap;margin:2em 0}
+.jump a{background:#182433;min-width:56px;padding:14px 11px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:1rem;margin-top:2rem}
+.cards a,figure{background-color:#101a27;padding:1.25rem;border:1px solid var(--edge)}
+.cards a:hover{border-color:var(--gold)}
+.trace{display:block;width:100%;background-image:linear-gradient(#b1d8ff08 1px,transparent 1px),linear-gradient(90deg,#b1d8ff08 1px,transparent 1px);background-size:25px 25px}
+polyline{fill:none;stroke:var(--gold);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+circle{stroke:#131d29;stroke-width:1.5}
+.cards span{display:block;margin:1em 0 .38em;font:bold 14px ui-monospace,monospace}
+.cards b{font-size:24px}
+figure{margin:0;flex:0 0 42%}
+figcaption{justify-content:center;margin-top:1.6em;color:var(--muted,#b9cfe0)}
+.stops{padding:0;margin:1.25rem 0;list-style:none}
+.stops li{display:flex;align-items:baseline;gap:1.2rem;min-height:48px;padding:.8rem 0;border-top:1px solid var(--edge)}
+.stops span{font:700 14px ui-monospace,monospace;min-width:78px}
+details{overflow-wrap:anywhere}
+summary{color:var(--gold);padding:14px 0;cursor:pointer}
+footer{font-size:14px;color:#b0bfd2;margin-top:2em;border-top:1px solid var(--edge);padding-top:2em}
+@media(max-width:750px){
+ header{min-height:68px;gap:8px}header nav{font-size:11px;gap:.8em}
+ .brand{max-width:6ch;font-size:16px}
+ article,.grid{display:block}
+ figure{margin-top:18px}
+ .hero{padding-top:48vw;background:linear-gradient(0deg,#090e16 calc(100% - 52vw),transparent calc(100% - 33vw)),url('/art/midnight.jpg') right top/auto 58vw no-repeat}
+ .hero p,.hero h1{max-width:none}
+ .link{margin:0 1rem 0 0}.cta{margin-right:.5em}
+ header .cta{padding:8px;margin:0}
+}
