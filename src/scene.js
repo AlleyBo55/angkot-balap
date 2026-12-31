@@ -151,7 +151,7 @@ export function showroom(host,index,traffic=false,onPreview){
    }
    render()
    if(!pending)return
-   const map=model.userData.paint.map
+   const map=model.userData.paint.map??model.userData.photoSheet
    if(map&&!map.image&&!map.userData.loadFailed)return
    pending=false
    onPreview?.(map?.userData.loadFailed?'failed':'ready')
@@ -161,13 +161,13 @@ export function showroom(host,index,traffic=false,onPreview){
  scene.add(rim)
  function set(i,civilian=false){
   if(model){
-    model.userData.paint.map?.removeEventListener('ready',inspection.draw)
+    (model.userData.paint.map??model.userData.photoSheet)?.removeEventListener('ready',inspection.draw)
     scene.remove(model);dispose(model)
   }
   model=civilian?sedan(i):van(cars[i],true)
   coatSplats(model,civilian?100+i:i,quality,true)
   model.traverse(o=>{if(o.isSprite)o.visible=false})
-  const map=model.userData.paint.map
+  const map=model.userData.paint.map??model.userData.photoSheet
   map?.addEventListener('ready',inspection.draw)
   pending=true
   if(map&&!map.image)onPreview?.('paint')
@@ -187,7 +187,7 @@ export function showroom(host,index,traffic=false,onPreview){
  floor.receiveShadow=true;floor.position.y=-.005;floor.rotation.x=-Math.PI/2;floor.renderOrder=-3
  scene.add(floor)
  return {set,view:inspection.view,close(){
-   model.userData.paint.map?.removeEventListener('ready',inspection.draw)
+   (model.userData.paint.map??model.userData.photoSheet)?.removeEventListener('ready',inspection.draw)
    inspection.close()
    studio.shadow.dispose();studioMap.dispose();falloff.dispose();close()
  }}

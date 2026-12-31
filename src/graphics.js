@@ -9,7 +9,7 @@ import {doorEdges} from './doorGlass.js'
 import {paintTexture} from './paintFinish.js'
 import {plateInk,plateUniforms} from './plates.js'
 import {avanza} from './avanza.js'
-import {fit,buildFleet} from './fleet.js'
+import {fit,buildFleet,coach} from './fleet.js'
 import * as T from 'three'
 import {geometry,model} from './models.js'
 import {prepareDetail} from './vehicleDetail.js'
@@ -124,7 +124,7 @@ export function texture(w,h,draw){
  const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace
  return t
 }
-const labels=['BEKASI','ANGKUTAN KOTA','KALIMALANG','B 7016 KZ','Mikrotrans','KWK','ANGKOT BALAP','FINISH','KALIMALANG    ↑','BEKASI KOTA    ↑','PEKAYON    ↑','KOPI  24 JAM','WARTEG','BENGKEL','NASI GORENG','APOTEK','CUCI MOBIL','SOTO AYAM','BAKSO','MART 88','MIE AYAM','PULSA','★  ★  ★','❯ ❯ ❯','❮ ❮ ❮','CAMAN    ↗','BINTARA    ↖','BECAKAYU    ↑','K.H. NOER ALI    ↑','CIKUNIR    ↑','KOTA BEKASI',...cars.map(c=>c.id)]
+const labels=['BEKASI','ANGKUTAN KOTA','KALIMALANG',' ','Mikrotrans','KWK','ANGKOT BALAP','FINISH','KALIMALANG    ↑','BEKASI KOTA    ↑','PEKAYON    ↑','KOPI  24 JAM','WARTEG','BENGKEL','NASI GORENG','APOTEK','CUCI MOBIL','SOTO AYAM','BAKSO','MART 88','MIE AYAM','PULSA','★  ★  ★','❯ ❯ ❯','❮ ❮ ❮','CAMAN    ↗','BINTARA    ↖','BECAKAYU    ↑','K.H. NOER ALI    ↑','CIKUNIR    ↑','KOTA BEKASI',...cars.map(c=>c.id)]
 const destination=car=>car.id+'   '+car.name.toUpperCase()
 const firstBoard=labels.length
 // Keep the number's natural aspect. Squeezing a full-width road sign
@@ -205,8 +205,7 @@ function bodyBuffers(car,detailed){
  return fleetBuffers.get(key)
 }
 function fleetPaint(car){
- const red=car.body==='classic'||car.body==='futura'
- const path=['long','kapsul'].includes(car.body)?'/art/kijang.webp':['modern','apv'].includes(car.body)?'/art/mikro.webp':red?'/art/carry.webp':'/art/angkot.webp'
+ const path=coach[car.body].atlas
  if(!paintMaps.has(path)){
   const map=raceTexture(path,loaded=>loaded.dispatchEvent({type:'ready'}),()=>{
     // Let the garage finish this attempt and retry on the next selection.
@@ -318,7 +317,7 @@ function bodyPaint(geometry,car,red,detailed,climate){
        (vPanel.x*vEye.x<0.||vPanel.x>0.))source.x+=.058;
     if(one>.5&&vPanel.x>0.&&pos.x>850.&&pos.x<1056.&&pos.y>913.&&pos.y<954.)
       source.x=(1906.-pos.x)/1254.;
-    if(transit>.5&&vPanel.x>0.&&pos.x>218.&&pos.x<431.&&pos.y>928.&&pos.y<977.)
+    if(transit>.5&&vPanel.x>0.&&pos.x>218.&&pos.x<431.&&pos.y>(transit>1.5?898.:928.)&&pos.y<(transit>1.5?1022.:977.))
       source.x=(648.-pos.x)/1254.;
     // The APV passenger slider has its own recessed forward pull.
     // Follow the diagonal livery above the original printed latch.
@@ -330,13 +329,9 @@ function bodyPaint(geometry,car,red,detailed,climate){
       // The Espass uses swept lenses and a small grille. Continue paint
       // behind them without exposing the old rectangular printed lamps.
       if(one>.5&&pos.x>655.&&pos.y>347.&&pos.y<427.)source.y=1.-340./1254.;
-      // The Gran Max and the APV carry a slim slot. Bring the clean
+      // The APV carries a slim slot. Bring the clean
       // bonnet down over the tall photographed grille behind it.
-      if(transit>.5&&pos.x>655.&&pos.y>343.&&pos.y<437.)source.y=1.-(301.+(pos.y-343.)*.4)/1254.;
-      // The Gran Max uses a colour-matched bumper. Two thin returns of
-      // the photographed black bumper peek out behind its shorter ends.
-      if(transit>1.5&&pos.x>655.&&abs(pos.x-938.)>248.&&pos.y>=437.&&pos.y<542.)
-        source=vec2(938.+(pos.x-938.)*.65,1254.-310.-.23*(pos.y-437.))/1254.;
+      if(transit==1.&&pos.x>655.&&pos.y>343.&&pos.y<437.)source.y=1.-(301.+(pos.y-343.)*.4)/1254.;
       // Outside the windscreen rubber the Kijang sheet still shows glass.
       // Those pillars are pressed steel, so finish them in bonnet enamel.
       if(longNose>.5&&pos.x>650.&&pos.y>60.&&pos.y<264.){
@@ -374,7 +369,7 @@ function bodyPaint(geometry,car,red,detailed,climate){
     }else if(transit>.5&&vWear.z<.5){
       float panel=smoothstep(.012,.083,m.b-max(m.g,m.r)*1.32);
       // Protect the blue Mikrotrans wordmark on the pale JAK39 doors.
-      if(lower&&pos.x>218.&&pos.x<431.&&pos.y>928.&&pos.y<977.)panel=0.;
+      if(lower&&pos.x>218.&&pos.x<431.&&pos.y>(transit>1.5?898.:928.)&&pos.y<(transit>1.5?1022.:977.))panel=0.;
       enamelMask=panel;
       painted.rgb=mix(m,paintColor*(.17+1.58*m.b)+m.r*.72,panel);
       if(m.r>.55&&m.g>.56)painted.rgb*=mix(vec3(1.),roofColor,.66);
@@ -540,10 +535,15 @@ function bodyPaint(geometry,car,red,detailed,climate){
        #endif
      #endif
    `)
+   // Apply family-specific masks within the same program so the race can batch variants.
+   for(const recipe of Object.values(coach)){
+     if(recipe.shader)shader.fragmentShader=recipe.shader(shader.fragmentShader)
+   }
  }
+ coach[car.body].finish?.(mesh,car,detailed,climate)
  return mesh
 }
-const mirrorMount={van:[.03,-1.2],classic:[.02,-1.5],futura:[.02,-1.42],long:[-.0862,-.684],kapsul:[-.056,-.725],modern:[.03,-1.17],apv:[.03,-.96]}
+const mirrorMount=Object.fromEntries(Object.entries(coach).map(([id,c])=>[id,c.mirror]))
 function fitRollingStock(root,shell,front,extra,detailed,form,compact,climate,body){
  const kijang=form===fit({body:'long'}),wide=[fit({body:'kapsul'}),fit({body:'modern'}),fit({body:'apv'})].includes(form)
  const mirrors=model(kijang?'WingMirrorKijang':wide?'WingMirrorAPV':'WingMirror',null,rolling)
@@ -617,7 +617,9 @@ export function van(car,detailed=false,quality={}){
    for(const s of [-1,1]){
      const rear=glow('#ff3818',.34,.14)
      ;(root.userData.lamps??=[]).push(rear)
-     rear.position.set(s*(long?.875:.831),long?.744:.794,2.135);root.add(rear)
+     if(car.body==='futura')rear.position.set(s*.632,.409,2.238)
+     else rear.position.set(s*(long?.875:.831),long?.744:.794,2.135)
+     root.add(rear)
      if(!compact||quality.tier!=='low'){
        const head=glow('#ffedba',.59,.19)
        head.position.set(s*(long?.675:.71),long?.788:.82,-2.23)
@@ -683,7 +685,7 @@ export function van(car,detailed=false,quality={}){
    }
    cabin.castShadow=false
    if(form.cabin){cabin.scale.fromArray(form.cabin);cabin.position.fromArray(form.cabin,3)}
-   fitCabin(cabin,car,quality)
+   fitCabin(cabin,car,quality,shell.material.userData.crush)
    root.add(cabin)
    if(car.body==='van'||k02){
      const kit=k02?optics:lightKit,suffix=k02?'02':'01'
@@ -710,6 +712,7 @@ export function van(car,detailed=false,quality={}){
  const track=.956-.113*form.radius/(.336*form.scale[0])
  const shadow=contactPatch(car.body,2.85,5.52,form.hubs.map(z=>[track,z]))
  root.add(shadow);root.userData.contact=shadow
+ coach[car.body].fittings?.(root)
  root.userData.paint=shell.material
  if(detailed&&quality.player===false)prepareDetail(root,geometry('DeliveryWheel',stock))
  return root

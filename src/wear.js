@@ -60,7 +60,15 @@ export const deformBody=`
  // distant window frames and leave dust along the damaged side of the van.
  float stress=max(ends.x,ends.y);
  vWear=vec3(dent,stress,step(1.5,uv.x));
- if(uv.x<1.5){
+ // Futura bumper lens UV island, rows 550–610. Rotate with the bumper.
+ if(position.z>2. && uv.x>.02 && uv.x<.19 && uv.y>.51 && uv.y<.564){
+   float bias=crush.z-crush.w, damage=max(crush.z,crush.w);
+   vec2 a=vec2(.158,-.09)*bias;
+   vec2 s=sin(a),c=cos(a);
+   transformed.xy=mat2(c.x,s.x,-s.x,c.x)*transformed.xy;
+   transformed.xz=mat2(c.y,-s.y,s.y,c.y)*transformed.xz;
+   transformed+=vec3(-.065*bias,-.13*damage,-.09*damage);
+ }else if(uv.x<1.5){
    float crease=sin(32.*position.y+position.x*7.+sin(position.z*8.)*2.);
    transformed.z-=sign(position.z)*(.26+.066*crease)*dent;
    transformed.x-=sign(position.x)*(.08+.047*crease)*dent;

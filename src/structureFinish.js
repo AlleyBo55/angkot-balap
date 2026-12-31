@@ -136,3 +136,58 @@ export function structureFinish(shader,kind,wet){
      reflectedLight.indirectSpecular*=wallAO;
    `)
 }
+
+// A single local atlas for the registered street details. Copy the prop
+// transform at emission time, since the district builder reuses its buffers.
+const panels=new WeakMap()
+// Pixel rectangles exclude the atlas's three-pixel gutters. CC BY-SA 4.0
+// source frames and adaptations are listed in public/NOTICE.txt.
+const cuts={
+ park:[8,8,160,116],stone:[184,8,208,103],bni:[406,8,96,145],
+ limit:[8,139,105,107],alloy:[125,126,64,64],spoke:[201,126,64,64],
+ wheel:[278,119,111,111],branch:[403,168,100,69],
+ pane:[125,201,55,46],vent:[192,201,73,46]
+}
+let streetArt
+export function photoPanel(props,corners,name){
+ if(!Number.isFinite(props.cos))return
+ const [x,y,w,h]=cuts[name]
+ const l=(x+.5)/512,r=(x+w-.5)/512,t=1-(y+.5)/256,b=1-(y+h-.5)/256
+ let cards=panels.get(props)
+ if(!cards){
+   cards={pos:[],uv:[],indices:[]}
+   panels.set(props,cards)
+ }
+ const start=cards.pos.length/3
+ for(const [x,y,z] of corners)
+   cards.pos.push(props.x+x*props.cos+z*props.sin,y,props.z+z*props.cos-x*props.sin)
+ cards.uv.push(l,t,r,t,r,b,l,b)
+ // Viewed from the road in the order top left, top right, bottom right,
+ // bottom left. Only the front receives lettering.
+ cards.indices.push(start,start+2,start+1,start,start+3,start+2)
+}
+export function addPhotoCards(group,props,quality,preload=false){
+ const cards=panels.get(props)
+ if(!preload&&!cards)return
+ // Pekayon starts on the tollway. Register the atlas with the race
+ // loader on that first district, before a camera cut to any shopfront.
+ if(!streetArt){
+   streetArt=raceTexture('/art/bekasi-frontage.webp')
+   streetArt.colorSpace=T.SRGBColorSpace
+   streetArt.anisotropy=4
+ }
+ if(!cards)return
+ panels.delete(props)
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(cards.pos,3))
+ geo.setAttribute('uv',new T.Float32BufferAttribute(cards.uv,2))
+ geo.setIndex(cards.indices)
+ geo.computeVertexNormals()
+ const lit=quality?.climate?.night
+ const material=new T.MeshLambertMaterial({map:streetArt,alphaTest:.42,
+   emissiveMap:lit?streetArt:null,emissive:lit?0x646464:0})
+ const mesh=new T.Mesh(geo,material)
+ mesh.name='Bekasi frontage'
+ mesh.receiveShadow=true
+ group.add(mesh)
+}

@@ -38,7 +38,14 @@ function distantSkin(source){
    // The civilian shader identifies glass, lenses and badges by exact
    // Blender swatches. Do not collapse a window onto a coincident panel.
    if(!uv)key=key*16777216+swatch.fromBufferAttribute(color,i).getHex()
-   const hit=cells.get(key)
+   // Shared positions at a paint or glazing island must keep their own
+   // coordinates. A second bucket preserves the seam at low detail.
+   let hit=cells.get(key)
+   while(uv && hit!==undefined && (Math.abs(uv.getX(hit)-uv.getX(i))>.035 ||
+          Math.abs(uv.getY(hit)-uv.getY(i))>.035)){
+     key+=1e9
+     hit=cells.get(key)
+   }
    if(hit===undefined)cells.set(key,i)
    else remap[i]=hit
  }
@@ -77,7 +84,7 @@ export function prepareDetail(model,stock){
    spare:model.getObjectByName('Hatch spare'),shell,near:shell.geometry,far:distantSkin(shell.geometry),
    // Preserve the rear registration and the Espass light assembly. Their
    // silhouettes are absent from the underlying body textures.
-   trim:[cabin,mirror,nose?.name==='Fascia01'?null:nose].filter(Boolean),cast,lamps
+   trim:[cabin,mirror,['Fascia01','Fascia-apv'].includes(nose?.name)?null:nose].filter(Boolean),cast,lamps
  })
 }
 

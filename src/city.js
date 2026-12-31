@@ -1,3 +1,5 @@
+import {rush} from './pekayon.js'
+import * as streetArt from './structureFinish.js'
 import {dressHighway,insideTunnel,expressAtlas,expressSign,expressDistrict} from './expressway.js'
 import {westCrossings,westSkyline} from './westCrossings.js'
 import {expressway} from './japek.js'
@@ -405,6 +407,9 @@ export function district(road,key,canal,quality={}){
  const profile=kota?southBank:d=>banks(road,d)
  const primary=canal
  const a=materials()
+ // The first Pekayon sector is an elevated stretch without storefronts.
+ // Warm the facade maps there so fast jumps land on a dressed block.
+ if(key===0&&road.key===rush){void a.shops;void a.housing}
  const props=blocks.reset(),street=new Batch(),signs=new Batch(),water=new Batch(),stone=new Batch(),shops=new Batch(),trees=new Batch(),shadows=new StreetShade(),group=new T.Group()
  const landmark=landmarks(group,road),posters=new Batch()
  const streetKit=corridor(road,group,a.concrete,quality.climate)
@@ -540,7 +545,7 @@ export function district(road,key,canal,quality={}){
    plant(tree,-14.05,2,1.7)
  }
  const power=utilities(road,profile,bankSide,junctions,detailMap.entry,streetKit,props,place,low)
- const pavement=roadSurface(street,road,junctions,detailMap.entry)
+ const pavement=roadSurface(street,road,junctions,detailMap.entry,quality)
  for(let d=key*120;d<key*120+120;d+=4){
    const p=road.at(d),q=road.at(d+4)
    const pt=(p,x,y)=>[p.x-x*Math.sin(p.a),y,p.z+x*Math.cos(p.a)]
@@ -866,6 +871,7 @@ export function district(road,key,canal,quality={}){
    group.add(directions.mesh(directionAtlas))
  }
  if(night)nightMarket(group,climate)
+ streetArt.addPhotoCards?.(group,props,quality,road.key===rush)
  const furniture=props.mesh()
  const concrete=stone.pos.length?stone.mesh(a.concrete):null
  const shopsMesh=shops.pos.length?shops.mesh(a.shops):null
@@ -908,7 +914,7 @@ export function district(road,key,canal,quality={}){
    group.add(billboards)
  }
  local.finish()
- if(!japek)populate(group,road,key,canal,{...local,entry:detailMap.entry})
+ if(!japek)populate(group,road,key,canal,{...local,tier,raceCamera:quality.raceCamera,entry:detailMap.entry})
  summarecon(group,road,key,quality)
  if(night)lampHaze(group,climate)
  // Infill, overpasses and traffic are separate Blender meshes. Weather

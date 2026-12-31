@@ -1,6 +1,7 @@
 // Street details from the mapped POIs and dated KartaView stops. Distances
 // follow the same route origin as places.json. Shapes and sizes are estimates.
 // All the paint and steel go into the district's existing opaque prop batch.
+import {photoPanel} from './structureFinish.js'
 import {pekayon} from './pekayon.js'
 import {roadReserve} from './boulevards.js'
 import {shelterAt,shelter} from './halte.js'
@@ -30,6 +31,7 @@ function stroke(b,x,y,u,v,z,width,depth,color){
  b.quad(s,back(s),back(p),p,color,.72)
 }
 const glyphs={
+ M:[[[0,0],[0,1],[.4,.47],[.8,1],[.8,0]]],
  K:[[[0,0],[0,1]],[[0,.4],[.69,1]],[[.21,.57],[.73,0]]],
  O:[[[.21,0],[.08,.05],[0,.22],[0,.78],[.08,.95],[.21,1],[.5,1],[.63,.95],[.71,.78],[.71,.22],[.63,.05],[.5,0],[.21,0]]],
  T:[[[0,1],[.75,1]],[[.375,0],[.375,1]]],
@@ -39,7 +41,6 @@ const glyphs={
  S:[[[.68,.82],[.6,.96],[.47,1],[.18,1],[.04,.91],[0,.74],[.07,.62],[.56,.43],[.68,.32],[.66,.13],[.53,.02],[.21,0],[.08,.04],[0,.18]]],
  I:[[[.22,0],[.22,1]]],
  N:[[[0,0],[0,1],[.69,0],[.69,1]]],
- 2:[[[0,.78],[.09,.94],[.21,1],[.46,1],[.6,.9],[.6,.68],[0,.03],[.68,.03]]]
 }
 function letter(b,key,x,y,z,height,color,depth){
  for(const line of glyphs[key])for(let i=1;i<line.length;i++){
@@ -70,7 +71,15 @@ function bakery(b){
  b.box(0,3.83,-.11,7.7,.43,1.22,'#ebe1c7')
  for(const x of [-2.55,0,2.55]){
    b.box(x,1.57,-.046,2.26,2.88,.12,glass)
+   // Individual recessed panes and a raised sill inside each jamb.
+   // The glass sample is from the facing shop in the same street view.
+   for(const offset of [-.55,.55])
+     inset(b,'pane',x+offset,1.35,.02,1.055,2.17)
+   b.box(x,1.56,.04,.056,2.82,.082,'#695d51')
    b.box(x,2.48,.03,2.27,.088,.1,'#987d57')
+   b.box(x,1.57,.074,2.27,.051,.067,'#8d7f6f')
+   b.box(x,.117,.114,2.3,.204,.39,'#e2d5bd')
+   if(!x)for(const s of [-1,1])b.box(.116*s,1.18,.095,.034,.48,.062,'#c7b286')
    for(const y of [5.52,8.19]){
      b.box(x,y,-.044,1.93,2.31,.14,burgundy)
      for(const k of [-1,0,1]){
@@ -84,18 +93,35 @@ function bakery(b){
    b.box(x,6.91,.11,.24,6.2,.31,cream)
    b.box(x,1.61,.18,.26,3.19,.57,burgundy)
  }
+ b.box(0,.056,.444,7.68,.149,.874,'#987f68')
  b.box(0,10.46,-4.22,7.81,.27,8.59,cream)
  for(const side of [-1,1]){
    b.box(side*3.81,7.43,-1.36,.16,6.16,2.47,burgundy)
+   // Carry the plinth around exposed returns and ground the drainpipe.
+   b.box(side*3.85,.29,-4.25,.08,.58,8.35,'#866e58')
+   b.box(side*3.91,5.22,-7.91,.106,10.4,.106,'#957f6a')
+   for(const z of [-3.74,-5.74,-7.42]){
+     const slot=(u,y,h,c)=>{
+       const p=side*u,l=z-.56,r=z+.56
+       b.quad([p,y+h,l],[p,y+h,r],[p,y,r],[p,y,l],c,.68)
+     }
+     slot(3.842,8.24,.67,'#4b4c42')
+     b.box(side*3.89,8.18,z,.23,.084,1.27,cream)
+     for(const y of [8.5,8.72])slot(3.86,y,.068,'#b8a88e')
+   }
    for(const y of [5.73,8.31])for(const z of [-2.11,-1.41,-.71]){
      b.box(side*3.88,y,z,.084,1.87,.51,'#58494d')
      b.box(side*3.94,y+.11,z,.13,.092,.55,'#b98d7a')
    }
  }
 }
-function disc(b,y,z,r,c){
- const point=i=>[Math.cos(i*Math.PI/12)*r,y+Math.sin(i*Math.PI/12)*r,z]
- for(let i=0;i<12;i++)b.quad(point(i),point(i+1),point(23-i),point(24-i),c)
+function disc(b,y,z,r,c,n=16){
+ const point=i=>[Math.cos(i*Math.PI/n)*r,y+Math.sin(i*Math.PI/n)*r,z]
+ for(let i=0;i<n;i++)b.quad(point(i),point(i+1),point(-i-1),point(-i),c)
+}
+function inset(b,name,x,y,z,w,h){
+ const l=x-w*.5,r=x+w*.5,t=y+h*.5,s=y-h*.5
+ photoPanel(b,[[l,t,z],[r,t,z],[r,s,z],[l,s,z]],name)
 }
 // The gable faces southbound traffic. Keep that orientation even when
 // driving past it in the opposite direction on the Galaxy course.
@@ -163,24 +189,38 @@ function busStop(b){
  }
 }
 function speedLimit(b){
- b.box(0,1.51,0,.072,3.01,.072,steel)
- for(const [r,z,c] of [[.51,.08,'#b02b2a'],[.427,.09,'#fff8e9']]){
-   disc(b,3.09,z,r,c)
- }
- letter(b,'2',-.279,2.9,.103,.358,'#24252e',.01)
- letter(b,'O',.031,2.9,.103,.358,'#24252e',.01)
+ // Cikunir, 892820766. The back is the galvanized blank, with two
+ // saddle clamps. Keep the photographed 20 inside a true circular rim.
+ b.box(0,1.68,0,.068,3.36,.068,steel)
+ for(const y of [2.87,3.28])b.box(0,y,.035,.39,.058,.078,'#92938e')
+ // Fold the aluminum rim around the edge so the two faces meet.
+ const rim=(i,z)=>[.51*Math.cos(i*Math.PI/32),3.09+.51*Math.sin(i*Math.PI/32),z]
+ for(let i=0;i<64;i++)
+   b.quad(rim(i,.075),rim(i+1,.075),rim(i+1,.085),rim(i,.085),steel)
+ disc(b,3.09,.075,.51,'#9b9e9d',32)
+ disc(b,3.09,.085,.51,'#ca2733',32)
+ disc(b,3.09,.09,.434,'#fff8e9',32)
+ inset(b,'limit',-.003,3.09,.094,.599,.57)
+ // The source has only seven pixels across the small unit label.
+ for(const [i,k] of ['K','M'].entries())
+   letter(b,k,.087+i*.094,3.242,.097,.094,'#29282c',.006)
 }
 function bankSign(b){
- b.box(0,4,0,.62,8,.43,'#bdbbb2')
- b.box(0,6.91,0,2.11,3.33,.48,cream)
- b.box(0,4.09,0,2.11,2.22,.49,'#155376')
- b.box(0,5.41,0,2.11,.11,.49,steel)
- b.box(0,7.5,.255,1.45,1.38,.063,'#cb552a')
- stroke(b,-.65,8.17,.65,6.83,.31,.086,.036,cream)
- stroke(b,-.24,8.17,.29,6.83,.31,.086,.036,cream)
- for(const [i,k] of [...'BNI'].entries())letter(b,k,-.75+i*.61,5.89,.28,.61,'#156273',.042)
- b.box(0,4.21,.26,2.11,.51,.06,cream)
- for(const y of [3.68,3.46])b.box(0,y,.26,1.48,.073,.057,'#87c0c5')
+ // Hasibuan, 951754234. A single off-centre column continues up the
+ // side of both lightboxes. Split the source at the overhead wires.
+ b.box(-.92,4.24,0,.74,8.48,.39,'#bdbbb2')
+ b.box(-.92,8.47,0,.78,.102,.43,'#999b96')
+ b.box(.18,6.66,0,1.86,3.33,.52,cream)
+ b.box(.18,3.44,0,1.86,3.12,.51,'#155376')
+ inset(b,'bni',.18,6.975,.268,1.76,2.67)
+ inset(b,'branch',.18,2.55,.268,1.76,1.21)
+ // The crossing cables hide part of this line in the source.
+ for(const [i,k] of ['A','T','M'].entries())
+   letter(b,k,-.31+i*.353,4.45,.279,.327,'#e4f1ed',.02)
+ b.box(.18,3.93,.253,1.76,.62,.042,cream)
+ for(const x of [-.727,1.087])b.box(x,5.08,.242,.055,6.44,.086,'#b2b5a9')
+ for(const y of [1.87,3.23,4.99,8.33])b.box(.18,y,0,1.9,.064,.56,steel)
+ for(const y of [3.54,4.35,7.95])b.box(.18,y,-.29,1.79,.096,.12,steel)
 }
 function galaxyStandard(b){
  // Tall suspended strips and squared arms in frame 951761766.
@@ -380,10 +420,15 @@ export function streetScenes(road,key,records,b,kit,sign,quality,signs){
    // Two traffic-control signs on the city park side in frame 951753734.
    for(const [d,index] of [[16,0],[35,1]])if(here(d)){
      at(d,-8.58)
-     b.box(0,3.25,0,.134,6.54,.134,steel)
-     b.box(.92,5.85,.02,1.93,.094,.084,steel)
-     b.box(1.39,5.86,.16,2.48,1.45,.12,cream)
-     sign(d,-7.19,5.86,parkBoards[index].title,2.42,1.389,0,.236)
+     const h=index?1.45:1.77
+     b.box(0,3.285,0,.134,6.61,.134,steel)
+     for(const y of [5.48,6.23]){
+       b.box(1.205,y,.045,2.58,.092,.12,steel)
+       b.box(0,y,0,.166,.157,.176,'#99998e')
+     }
+     b.box(1.65,5.96,.16,2.48,h,.105,cream)
+     if(index)sign(d,-6.93,5.96,parkBoards[index].title,2.42,h-.061,0,.226)
+     else inset(b,'park',1.65,5.96,.219,2.42,h-.061)
    }
    ramp(road,key,b)
    if(here(566)){at(566,-10.65);bankSign(b)}

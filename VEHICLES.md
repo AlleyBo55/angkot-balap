@@ -155,3 +155,19 @@ node tools/mesh-check.mjs /private/tmp/angkot-six.json --fleet
 mkdir -p /private/tmp/studio
 "$BLENDER" --background --factory-startup --python-exit-code 1 --python tools/grid.py -- /private/tmp/angkot-six.json /private/tmp/studio
 ```
+
+## Photo textures and vehicle details · 31 December 2026
+
+These revisions supersede the earlier descriptions of skin reuse and registration lettering. Keep the baked Blender packs and their wheel, wear and lighting pivots. The per-family files in `src/vehicles/` fit cached surfaces and optics to the body before rendering. The mounted shared shaders retain steering, four-corner crush, lights and instancing. Severe crush can separate rigid fittings from the sheet metal. Individual door loss is outside the current AB damage model.
+
+| Fleet | Local fit | Limits |
+|---|---|---|
+| K01, ST100 routes | Straightened seals, dividers, service lettering, hinges and lamps on the existing painted sheets | Drawn surfaces. Reference photos used for shape only |
+| K02, K25, M26 and K40 | Kijang family paint, quarter glass, bonnet and seals | Drawn, partial single-view KF50 fit. Exact F80 view unavailable |
+| K05 and JAK06 | Futura rear optics and APV service marks, lighting and retained distant fascia | Donor lamps and livery. APV striping is a composite |
+| JAK22 and JAK39 | Gran Max light, door graphics, stripe and route-board fit | JAK.33 photo donors. Right and rear inferred |
+| Civilian cars | Avanza optics and grille, fitted blind van and generic wagon, anonymized MPV sheet | Different Avanza year. Wagon and van use Gran Max light samples |
+| Delivery | Canter cab and market pickup, corrugation, rails and badges | FE71 donors on FE74 shape. Cargo and rear fittings drawn |
+| Two-wheel traffic | Underbone, scooter, helmet, jacket, courier and waiting poses | Simplified at distance. Bike variants combine local samples |
+
+Nearby and distant mesh reductions now preserve separate paint islands. Generated number plates are blank, including those on the other carriageway. The road and podium shaders also use a Bekasi frontage sheet. All new texture sources, modifications and licence links are listed separately from MIT code in `public/NOTICE.txt`. The [image pack](https://github.com/AlleyBo55/angkot-balap/releases/tag/images-v2) contains the runtime sheets. Check their hashes against `assets.lock.json`. The photo licenses do not establish permission to use operator names, manufacturer logos or vehicle likenesses.
