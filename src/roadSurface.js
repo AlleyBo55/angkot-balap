@@ -1,5 +1,7 @@
 import {Uint8BufferAttribute} from 'three'
 import {deckHeight,ramp as flyoverStart} from './flyoverProfile.js'
+import {geometry} from './models.js'
+import kit from './corridor-meshes.json' with {type:'json'}
 import {pave} from './corridor.js'
 import survey from './roadSurvey.json' with {type:'json'}
 
@@ -17,9 +19,25 @@ function taper(d){
 export const tollEdge=d=>7.38+(motorwayHalf-7.38)*taper(d)
 const tollPaint=d=>4.95+2.09*taper(d)
 
-// Heights on the Blender Jalan crown at each stripe centre, plus clearance
-// above the aggregate. At the outer verge the gutter pitches down sharply.
-const paintY={0:.007,2.46:.005,3.48:.004,5.78:-.002,6.95:-.009}
+// Read the actual signed cross-section once. A constant decal height can
+// leave paint floating 25 mm above the outer gutter at a zebra crossing.
+let profile
+function paintY(x){
+ if(!profile){
+   const points=geometry('Jalan',kit).attributes.position
+   const heights=new Map()
+   for(let i=0;i<points.count;i++)heights.set(points.getX(i),points.getY(i))
+   profile=[...heights].sort((a,b)=>a[0]-b[0])
+ }
+ const lift=.003
+ for(let i=1;i<profile.length;i++){
+   const [right,h]=profile[i]
+   if(x>right)continue
+   const [left,y]=profile[i-1]
+   return y+(h-y)*Math.max(0,(x-left)/(right-left))+lift
+ }
+ return profile.at(-1)[1]+lift
+}
 const dividers=[[],[],[0],[-2.46,2.46],[-3.48,0,3.48]]
 // Keep raised reflectors in the actual gaps between stripes. The broadest
 // roads have four through lanes; omit short, additional turning pockets.
@@ -39,7 +57,10 @@ function overhead(bank,s,x){
  return .71+.29*clamp((gap-4.8)/5.7)
 }
 
-export function roadSurface(street,road,junctions,entry){
+export function roadSurface(street,road,junctions,entry,quality){
+ // These two surveyed crossings are independent of signal records. Give
+ // them the same approach and stop-line clearance as mapped junctions.
+ if(road.key==='jatiwaringin')junctions=[...junctions,24,2212]
  const spans=[]
  // Sample both ends of each four-metre panel on the shared course grid.
  // Short transitions avoid conspicuous steps at district boundaries.
@@ -69,14 +90,16 @@ export function roadSurface(street,road,junctions,entry){
  }
  // Keep every painted face in the paving batch. Carry the same continuous
  // metric UVs as the asphalt, so fractures extend through the pigment.
- function stripe(d,p,q,x,width,strength,color=pale,y,length=4,x2=x,y2=y){
+ function stripe(d,p,q,x,width,strength,color=pale,length=4,x2=x){
    if(!strength)return
    const l=x-width*.5,r=x+width*.5
-   const point=(t,u,h)=>[t.x-u*Math.sin(t.a),h,t.z+u*Math.cos(t.a)]
+   // The single transverse stop bar spans the whole crown.
+   const at=width>10?()=>paintY(0):paintY
+   const point=(t,u)=>[t.x-u*Math.sin(t.a),at(u),t.z+u*Math.cos(t.a)]
    // Offline previews multiply the base texture by vertex RGB.
    const tint=1+strength*7.2
    const shift=x2-x
-   street.quad(point(p,l,y),point(p,r,y),point(q,r+shift,y2),point(q,l+shift,y2),color,tint,
+   street.quad(point(p,l),point(p,r),point(q,r+shift),point(q,l+shift),color,tint,
      [l/4.92+.5,d/5.6,r/4.92+.5,(d+length)/5.6])
    street.uv[street.uv.length-4]+=shift/4.92
    street.uv[street.uv.length-2]+=shift/4.92
@@ -88,15 +111,29 @@ export function roadSurface(street,road,junctions,entry){
    if(section.shoulder||section.toll)return
    street.set()
    const strength=.83-.24*section.age
-   for(let j=-7;j<7;j++)stripe(d,p,q,j+.465,.49,strength,pale,.009)
+   for(let j=-7;j<7;j++)stripe(d,p,q,j+.5,.49,strength)
    const stop=d-stopOffset
-   stripe(stop,road.at(stop),road.at(stop+stopWidth),0,13.94,strength,pale,.01,stopWidth)
+   const a=road.at(stop),b=road.at(stop+stopWidth)
+   // Offline four-argument callers use one flat stop-mark quad. All
+   // game detail levels, including phones, use the same crown profile.
+   if(!quality){
+     stripe(stop,a,b,0,13.94,strength,pale,stopWidth)
+     return
+   }
+   // Follow every change of slope in the crown, including the gutter.
+   // Profile is populated by the crossing stripes just above.
+   let left=-6.97
+   for(const [x] of profile){
+     const right=Math.min(6.97,x)
+     if(right<=left)continue
+     stripe(stop,a,b,(left+right)/2,right-left,strength,pale,stopWidth)
+     left=right
+   }
  }
  function expressway(course,d,p,q){
    street.set()
    const from=tollEdge(d),to=tollEdge(d+4)
    const a=tollPaint(d),b=tollPaint(d+4)
-   const height=x=>-.002-.009*clamp((x-5.78)/1.26)
    for(const side of [-1,1]){
      if(from>7.38){
        // Continue the outer crown tangent to the crash barrier. Both UV
@@ -108,13 +145,13 @@ export function roadSurface(street,road,junctions,entry){
        street.uv[street.uv.length-4]=side*to/4.92+.5
        spans.push([start,start+4,Math.round(course.age*255),0,0,d])
      }
-     stripe(d,p,q,side*a,.151,.98,side>0?amber:pale,height(a),4,side*b,height(b))
+     stripe(d,p,q,side*a,.151,.98,side>0?amber:pale,4,side*b)
    }
    if(d%12!==0)return
-   stripe(d,p,q,0,.143,course.lines,pale,.007)
+   stripe(d,p,q,0,.143,course.lines)
    if(course.lanes===4&&d<rampStart-12){
      for(const side of [-1,1])
-       stripe(d,p,q,side*(4.95-1.43*taper(d)),.143,course.lines,pale,.005,4,
+       stripe(d,p,q,side*(4.95-1.43*taper(d)),.143,course.lines,pale,4,
          side*(4.95-1.43*taper(d+4)))
    }
  }
@@ -143,7 +180,7 @@ export function roadSurface(street,road,junctions,entry){
      // endpoints need the same orientation as that transverse marking.
      const length=!course.shoulder&&approach&&junctions.includes(d+16)?4-stopOffset:4
      const tip=length===4?q:road.at(d+length)
-     const line=(x,width,strength,color)=>stripe(d,p,tip,x,width,strength,color,paintY[Math.abs(x)],length)
+     const line=(x,width,strength,color)=>stripe(d,p,tip,x,width,strength,color,length)
      if(!entry(d+2,-1)&&!(bankSide<0&&crossing)){
        if(course.green)line(-5.78,.121,course.left,teal)
        else line(-6.95,.131,course.left)
@@ -155,8 +192,8 @@ export function roadSurface(street,road,junctions,entry){
      if(road.key==='bekasi-kota'&&d>=2216&&d<flyoverStart){
        const edge=t=>-6.91+1.82*(t-2216)/(flyoverStart-2216)
        const top=edge(d+4)
-       stripe(d,p,q,edge(d),.124,.81,pale,-.008,4,top,-.001)
-       stripe(d,p,road.at(d+2),-6.91,.242,.74,pale,-.008,2,edge(d+2),-.001)
+       stripe(d,p,q,edge(d),.124,.81,pale,4,top)
+       stripe(d,p,road.at(d+2),-6.91,.242,.74,pale,2,edge(d+2))
      }
      if(d%12===0||approach){
        for(const x of laneMarkers(road.key,d,course))line(x,.139,course.lines)

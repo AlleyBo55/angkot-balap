@@ -37,21 +37,29 @@ function cabinSurfaces(g){
 
 // One object-space texture lookup, shared with the exterior trim. The
 // contact wear is bound to the cushions and ribs, never to screen pixels.
-function upholstery(material,car,profile,card){
+function upholstery(material,car,profile,card,crush){
  const existing=material.onBeforeCompile,key=material.customProgramCacheKey()
  const tint=new T.Color(card?0x286692:profile[3])
  const seed=car.id.charCodeAt(car.id.length-1)*.53
  material.customProgramCacheKey=()=>key+'-cabin-surfaces'
  material.onBeforeCompile=function(shader,renderer){
    existing.call(this,shader,renderer)
+   shader.uniforms.cabinCrush=crush??{value:new T.Vector4(0,0,0,0)}
    shader.uniforms.cabinFilm={value:roadFilm()}
    shader.uniforms.seatColour={value:tint}
    shader.uniforms.patina={value:new T.Vector3(profile[4],card?1:0,seed)}
    const varying='varying vec3 cabPos; flat varying float cabKind;\n'
-   shader.vertexShader=varying+'attribute float cabinPart;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+   shader.vertexShader=varying+'uniform vec4 cabinCrush;attribute float cabinPart;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
      #include <begin_vertex>
      cabPos=position;
      cabKind=cabinPart;
+     // Keep the scuttle and its vertical return just inside the crumpling
+     // bonnet. Taper the movement to zero before it reaches the driver.
+     if(position.z< -1.37&&position.y<1.33){
+       float impact=mix(cabinCrush.x,cabinCrush.y,smoothstep(-.89,.89,position.x));
+       float fold=impact*clamp((-position.z-1.37)*1.95,0.,1.);
+       transformed+=vec3(-.173*position.x,-.081,.39)*fold;
+     }
    `)
    shader.fragmentShader=varying+'uniform sampler2D cabinFilm;uniform vec3 seatColour,patina;\n'+shader.fragmentShader
      .replace('#include <color_fragment>',`
@@ -267,12 +275,12 @@ function fittings(profile,card){
  return geo
 }
 
-export function fitCabin(cabin,car,quality={}){
+export function fitCabin(cabin,car,quality={},crush){
  const profile=trim[car.body]
  if(!profile||cabin.userData.fitted)return cabin
  const card=car.id.startsWith('JAK')
  cabinSurfaces(cabin.geometry)
- upholstery(cabin.material,car,profile,card)
+ upholstery(cabin.material,car,profile,card,crush)
  // Rivals use the shared fabric shader. The selectable vehicles keep
  // close-up fixtures in one indexed batch, even on lower quality tiers.
  if(quality.player!==false){

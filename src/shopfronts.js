@@ -1,3 +1,5 @@
+import {photoPanel} from './structureFinish.js'
+
 // Street character is an estimate, not a business directory. Work in the
 // shared OpenFreeMap metre grid, so a block on Pekayon Raya keeps the same
 // frontage style when approached from another course. The boundaries follow
@@ -65,6 +67,9 @@ export function shopfront({props,facades,housing,shops},point,plot,w,light,style
  function face(l,r,lo,hi,z,c,lit=1,batch=props,uv){
    batch.quad(point(r,hi,z),point(l,hi,z),point(l,lo,z),point(r,lo,z),c,light*lit,uv)
  }
+ function photograph(name,l,r,lo,hi,z){
+   photoPanel(props,[point(r,hi,z),point(l,hi,z),point(l,lo,z),point(r,lo,z)],name)
+ }
  function deck(l,r,back,front,y,c,lit=1,drop=0){
    props.quad(point(l,y,back),point(r,y,back),point(r,y-drop,front),point(l,y-drop,front),c,light*lit)
  }
@@ -78,7 +83,11 @@ export function shopfront({props,facades,housing,shops},point,plot,w,light,style
  }
  // Tile apron meets the back of the shadowed porch. A raised kerb keeps
  // the slab readable in the shallow angle of the chase camera.
- const run=arcade?1.32:home?.78:.97+seed%5*.11
+ // Palms occupy the 10 m planting strip. Retract shop canopies and
+ // their brackets on narrow pavements, leaving room for a display rack.
+ const projection=.97+seed%5*.11
+ const setback=plot.near<10.24+projection?Math.max(.6,plot.near-10.24):projection
+ const run=arcade?1.32:home?.78:setback
  deck(0,w,0,run,.15,'#9d9181',.67,.052)
  face(0,w,-.16,.098,run,'#665e53',.69)
  deck(0,w,0,.29,.182,'#726a61',.58)
@@ -147,24 +156,69 @@ export function shopfront({props,facades,housing,shops},point,plot,w,light,style
      const list=counters[style],pick=((seed>>>5)+n*11)%list.length
      const [x,x2,y,y2,bottom]=list[pick]
      const uv=(a,b)=>[x/1254,1-a/1254,x2/1254,1-b/1254]
-     face(l,r,sill,lintel,0,'#eee7db',.84,shops,uv(y2,bottom))
+     const motorBay=list[pick]===motor
+     if(motorBay){
+       // A dark workshop behind the rack. The shop atlas contains a
+       // parked bike on this bay, so use the clear glazed leaf instead.
+       const width=span-.32,panes=Math.max(3,Math.round(width/1.07))
+       face(l,r,sill,lintel,0,'#49494b')
+       for(let j=0;j<panes;j++){
+         const a=l+.16+width*j/panes,b=l+.16+width*(j+1)/panes
+         photograph('pane',a+.022,b-.022,sill+.13,lintel-.1,.015)
+         face(a-.022,a+.022,sill,lintel,.032,'#686765')
+       }
+       face(l+.15,r-.15,sill,sill+.14,.047,'#62594b')
+       face(l+.15,r-.15,sill+.47,sill+.52,.037,steel)
+       face(l+.15,r-.15,lintel-.38,lintel-.3,.04,steel)
+       for(let i=1;i<3;i++){
+         const s=r-.16-width/panes+(i===1?-.098:.073)
+         face(s,s+.025,sill+.74,sill+1.2,.051,'#bbb1a7')
+       }
+       if(span>4&&plot.near<23){
+         // Rims in the roadside display, as in 969362250. Register the
+         // tread and the photographed faces to the same hub and radius.
+         const start=l+.32,back=.36,front=.55,radius=.284
+         for(const s of [start,start+1.92])pier(s,.051,.44,.14,1.04,steel)
+         for(const y of [.31,.92])face(start,start+1.97,y,y+.062,.45,steel)
+         for(const [k,name] of ['alloy','wheel','spoke'].entries()){
+           const s=start+.365+k*.62,y=.645
+           const rim=(i,z)=>{
+             const a=i*Math.PI/8
+             return point(s+radius*Math.cos(a),y+radius*Math.sin(a),z)
+           }
+           for(let i=0;i<16;i++)props.quad(rim(i,back),rim(i+1,back),rim(i+1,front),rim(i,front),'#252526',light)
+           photograph(name,s-.298,s+.298,y-.298,y+.298,front+.003)
+         }
+       }
+     }else face(l,r,sill,lintel,0,'#eee7db',.84,shops,uv(y2,bottom))
      // The sign box overhangs the entrance, including the shaded reveals.
      const depth=.26+(hash%4)*.07
      const sign=(hash>>>5)%3===0&&!arcade
      const edge=sign?run-.02:depth
-     face(l,r,lintel,crown,edge,'#fffaf0',1.07,shops,uv(y,y2))
-     for(const s of [l+.02,r-.02])end(s,0,edge,lintel,crown,steel)
+     // Preserve the original letter proportions on a variable-width
+     // building. The solid lightbox takes up the unused margin.
+     const ratio=(x2-x)/(y2-y)
+     const width=Math.min(header*ratio,span-.12),height=width/ratio
+     const pad=(span-width)*.5,band=(header-height)*.5
+     face(l,r,lintel,crown,edge-.024,trim)
+     face(l+pad,r-pad,lintel+band,crown-band,edge,'#fffaf0',1.07,shops,uv(y,y2))
+     deck(l,r,0,edge,crown,steel)
+     for(const s of [l,r])end(s,0,edge,lintel,crown,steel)
      deck(l,r,0,edge,lintel,steel,.57)
      face(l,r,lintel-.065,lintel,edge,'#372e29')
-     if(!arcade&&h>5&&hash%3===0){
+     if(!arcade&&levels>1&&hash%3===0){
        // Projecting sign perpendicular to the street on a short bracket.
-       const arm=l+.34,near=.12,far=run+.83,low=floor+.44,high=low+.56
+       const arm=l+.34,near=.15,far=run+.83,low=floor+1.16,high=low+(far-near)/ratio
        end(arm,0,far,high,high+.08,steel)
-       const [left,right]=plot.side<0?[near,far]:[far,near]
-       shops.quad(point(arm,high,left),point(arm,high,right),point(arm,low,right),point(arm,low,left),
-         '#f7f3e4',light,uv(y,y2))
-       face(arm-.045,arm+.045,low,high+.08,far,steel)
-       end(arm,near,far,low-.053,low,steel)
+       for(const dir of [plot.side,-plot.side]){
+         const [left,right]=dir<0?[near,far]:[far,near]
+         const s=arm-dir*.042
+         shops.quad(point(s,high,left),point(s,high,right),point(s,low,right),point(s,low,left),
+           dir===plot.side?'#f7f3e4':'#e6e1d3',light,uv(y,y2))
+       }
+       for(const z of [near,far])face(arm-.045,arm+.045,low-.052,high+.08,z,steel)
+       deck(arm-.045,arm+.045,near,far,high+.08,steel)
+       deck(arm-.045,arm+.045,near,far,low,steel,.64)
      }
      if(!sign&&!arcade){
        // Lean-to awning, steel brackets and a weather-facing valance.
@@ -194,6 +248,13 @@ export function shopfront({props,facades,housing,shops},point,plot,w,light,style
      // Garden wall and iron wicket shelter the domestic entrance.
      const gap=l+span*.61
      face(l,gap,.08,.68,run,paint,.8)
+     if(plot.near<22&&hash%3!==1){
+       const width=gap-l-.32,blocks=Math.max(1,Math.round(width/1.09))
+       for(let i=0;i<blocks;i++){
+         const start=l+.16+i*width/blocks
+         photograph('stone',start+.012,start+width/blocks-.012,.115,.649,run+.009)
+       }
+     }
      deck(l,gap,run-.19,run+.02,.68,'#846c59')
      for(const s of [l,gap-.16])pier(s,.16,run+.02,.1,1.27,'#937762')
      for(const y of [.82,1.12])face(l,gap,y,y+.046,run,steel)
@@ -218,7 +279,8 @@ export function shopfront({props,facades,housing,shops},point,plot,w,light,style
          end(s-.52,0,.32,y,y+.55,'#999b91')
          end(s+.52,0,.32,y,y+.55,'#999b91')
          deck(s-.52,s+.52,0,.32,y+.55,'#d1d3cc')
-         face(s-.52,s+.52,y,y+.55,.333,'#edeade',1,facades,[.674,.587,.736,.539])
+         if(plot.near<26)photograph('vent',s-.49,s+.47,y+.027,y+.524,.331)
+         else face(s-.52,s+.52,y,y+.55,.333,'#edeade',1,facades,[.674,.587,.736,.539])
          face(s+.41,s+.47,floor,y,.24,'#827e6b')
        }
      }

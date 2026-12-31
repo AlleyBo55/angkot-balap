@@ -19,6 +19,17 @@ export function geometry(name,source=models){
      rgb[i*3+j]=swatch[bytes[off+9+j]]
    }
  }
+ // The three Gerobak wheel cylinders share end planes at x = ±.477
+ // and ±.571. Recess each tyre cap by 10 mm, the chrome rim by 5 mm
+ // and the wheel centre by 2 mm. Leave both banks of spokes in place.
+ if(name==='Gerobak')for(let i=0;i<pos.length;i+=3){
+   const x=pos[i],cap=Math.abs(x)-.524
+   if(Math.abs(Math.abs(cap)-.047)>.0005)continue
+   const radius=Math.hypot(pos[i+1]-.37,pos[i+2]-.23)
+   const recess=Math.abs(radius-.369)<.001?.01:
+     Math.abs(radius-.334)<.001?.005:Math.abs(radius-.294)<.001?.002:0
+   pos[i]-=Math.sign(cap*x)*recess
+ }
  const geo=new T.BufferGeometry()
  for(const [key,value] of [['position',pos],['normal',norm],['color',rgb]])geo.setAttribute(key,new T.BufferAttribute(value,3))
  geo.setIndex(new T.BufferAttribute(new Uint16Array(bytes.buffer,2+12*count),1))

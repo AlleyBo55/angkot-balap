@@ -253,3 +253,113 @@ X and Y, roughness and occlusion in RGBA. Occlusion uses 16 levels.
 The shader reconstructs normal Z and varies tint and weathering in
 the scene. The material scans are examples of the corresponding
 surfaces, with no claim that they were collected at these locations.
+
+Photo and texture credits · 31 December 2026
+
+The terms below apply to the named art separately from the program code.
+Bracketed numbers identify original photographs in the list below.
+Changes include perspective correction, masking, colour correction,
+removal of identifying details, retouching and packing for UV mapping.
+Some hidden panels were reconstructed by hand. Names and marks belong
+to their respective owners. No affiliation or endorsement is implied.
+
+art/futura.webp  —  CC BY-SA 4.0
+Carry lamp, rear badge and paint with drawn body and seals.
+Sources  [15]
+
+art/apv.webp  —  CC BY-SA 4.0
+Service logos and panel light. Composite APV striping and skyline.
+Sources  [12], [15]
+
+art/granmax.webp  —  CC BY-SA 4.0
+Wordmarks, door insignia, enamel and lamp patches.
+Sources  [12], [13]
+
+art/avanza-optics.webp  —  CC BY-SA 4.0
+Avanza grille trim, optics, paint and badges.
+Sources  [3], [4]
+
+art/delivery-optics.webp  —  CC BY-SA 4.0
+Reflector and paint samples for blind van and generic roof wagon.
+Sources  [12], [13]
+
+art/canter.webp  —  CC BY-SA 3.0
+FE71 front lighting, grille, badge and paint, adapted to box cab.
+Sources  [22]
+
+art/market.webp  —  CC0
+Pickup valance and paint with van badge, lamps and grille.
+Sources  [21], [12]
+
+art/angkot-bike.webp  —  CC BY-SA 4.0
+Supra optics, graphics, saddle and tyre. Ojek clothing and helmet.
+Sources  [1], [14]
+
+art/angkot-scooter.webp  —  CC BY-SA 4.0
+Vario marks and lenses plus rubber, metal, clothing and seat.
+[8] used for shape only.
+Sources  [1], [2], [14], [8]
+
+art/bekasi-frontage.webp  —  CC BY-SA 4.0
+Traffic board, BNI lettering, speed numerals, stone, window,
+air conditioner and alloy wheel displays, cropped and rectified.
+© Grab and KartaView Contributors, CC BY-SA 4.0
+https://api.kartaview.org/2.0/photo/951753734
+https://api.kartaview.org/2.0/photo/951754234
+https://api.kartaview.org/2.0/photo/892820766
+https://api.kartaview.org/2.0/photo/785146162
+https://api.kartaview.org/2.0/photo/951757190
+https://api.kartaview.org/2.0/photo/969362250
+
+Wikimedia Commons originals and visual references
+
+[1] 2014 Honda Supra X 125R FI (20200810).jpg
+オーバードライブ83  —  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2014_Honda_Supra_X_125R_FI_%2820200810%29.jpg
+
+[2] 2018 Honda Vario 125 CBS (20211017).jpg
+オーバードライブ83  —  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2018_Honda_Vario_125_CBS_%2820211017%29.jpg
+
+[3] 2018 Toyota Avanza 1.3 E (front left), Kelapa Gading, North Jakarta.jpg
+Alex Neman  —  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2018_Toyota_Avanza_1.3_E_%28front_left%29,_Kelapa_Gading,_North_Jakarta.jpg
+
+[4] 2019 Toyota Avanza 1.3 G (rear), Kemayoran, Central Jakarta.jpg
+Alex Neman  —  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2019_Toyota_Avanza_1.3_G_%28rear%29,_Kemayoran,_Central_Jakarta.jpg
+
+[8] 2022 Honda Vario 125 CBS-ISS (20221105).jpg
+オーバードライブ83  —  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:2022_Honda_Vario_125_CBS-ISS_%2820221105%29.jpg
+
+[12] LSG-612 Mikrotrans JAK.33 Daihatsu Gran Max.jpg
+Sulthan Naufal  —  CC0
+https://commons.wikimedia.org/wiki/File:LSG-612_Mikrotrans_JAK.33_Daihatsu_Gran_Max.jpg
+
+[13] LSG-690 Mikrotrans JAK.33 Daihatsu Gran Max.jpg
+Sulthan Naufal  —  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:LSG-690_Mikrotrans_JAK.33_Daihatsu_Gran_Max.jpg
+
+[14] Ojek online.jpg
+Galeri ega  —  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Ojek_online.jpg
+
+[15] Suzuki Carry 1.5 Real Van (MikroTrans JakLingko).jpg
+Alex Neman  —  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Suzuki_Carry_1.5_Real_Van_%28MikroTrans_JakLingko%29.jpg
+
+[21] Daihatsu Gran Max Pick Up (Front), Jakarta, Indonesia.jpg
+RichardSummersault  —  CC0
+https://commons.wikimedia.org/wiki/File:Daihatsu_Gran_Max_Pick_Up_(Front),_Jakarta,_Indonesia.jpg
+
+[22] FusoCanterFE71Box.jpg
+Celica21gtfour  —  CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:FusoCanterFE71Box.jpg
+
+Licence links
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+CC0 https://creativecommons.org/publicdomain/zero/1.0/

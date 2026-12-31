@@ -1,3 +1,5 @@
+import {raceTexture} from './raceAssets.js'
+import {cabs} from './vehicles/commercial.js'
 import * as T from 'three'
 import {stockRim} from './stockRims.js'
 import {brightwork} from './coachfinish.js'
@@ -62,10 +64,7 @@ function rollingStock(low){
 // Glass height and fore/aft cabin extents, in each manufacturer's local jig.
 const cabins={
  AvanzaG:[1.085,1.565,-1.107,1.938],
- RoofWagon:[1.219,1.773,-1.29,1.916],
- GranMax:[1.165,1.745,-1.6,1.953],
- LightCab:[1.236,1.93,-2.08,-.522],
- DieselCab:[1.36,2.096,-2.998,-1.494]
+ ...Object.fromEntries(Object.entries(cabs).map(([id,type])=>[id,type.glass]))
 }
 
 // A simple parallax interior behind factory-tinted glazing. Project the ray
@@ -122,7 +121,29 @@ const cabinGlass=`
 
 // Reuse the race's prefiltered panorama. Glass, stamped bodywork, rubber
 // and brightwork occupy one draw call, selected from the Blender swatches.
-function enamel(body,tint,climate,rich){
+const photos=new Map()
+function photoSheet(path){
+ if(!path)return null
+ if(photos.has(path))return photos.get(path)
+ const ready=()=>map.dispatchEvent({type:'ready'})
+ const map=raceTexture(path,ready,()=>{
+   photos.delete(path)
+   map.userData.loadFailed=true
+   ready()
+ })
+ map.colorSpace=T.SRGBColorSpace
+ map.anisotropy=4
+ photos.set(path,map)
+ return map
+}
+function enamel(body,tint,climate,rich,sheet){
+ // Commercial vehicles share a single shader, even when a panel has no photo.
+ // Attribute values live with their Blender meshes, independently of paint.
+ const commercial=body.name!=='AvanzaG'
+ if(commercial&&!body.geometry.hasAttribute('photoUV')){
+   const n=body.geometry.attributes.position.count
+   body.geometry.setAttribute('photoUV',new T.BufferAttribute(new Uint8Array(3*n),3,true))
+ }
  const original=body.material,compile=original.onBeforeCompile
  // Clear lacquer over a rougher pigment on desktop. Phones keep one lobe.
  const mat=new (rich?T.MeshPhysicalMaterial:T.MeshStandardMaterial)({vertexColors:true,side:T.DoubleSide,
@@ -197,6 +218,13 @@ function enamel(body,tint,climate,rich){
          diffuseColor.rgb*=(paintwork?.88:1.)-.29*sill;
          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.128,.092,.059),spray);
        }
+       #ifdef CAB_PHOTO
+         vec2 photoDx=dFdx(vPhoto.xy),photoDy=dFdy(vPhoto.xy);
+         if(vPhoto.z>0. && photoReady){
+           vec4 ink=textureGrad(photoSheet,vPhoto.xy,photoDx,photoDy);
+           diffuseColor.rgb=mix(diffuseColor.rgb,ink.rgb,ink.a*clamp(vPhoto.z,0.,1.));
+         }
+       #endif
        bool lens=ruby||amber||headlight;
        roughnessFactor=mirrorGlass?.094:windscreen?.108:lens?.146:
          paintwork?(${rich?'.33':'.16'}+relief.z+.07*glitter)+.035*sill+.36*spray:brightwork?.191:steel?.36:cargoWrap?.41:.63;
@@ -260,6 +288,13 @@ function enamel(body,tint,climate,rich){
          #endif
        #endif
      `)
+   if(commercial){
+     shader.uniforms.photoSheet={value:sheet}
+     shader.uniforms.photoReady={get value(){return !!sheet?.image}}
+     shader.vertexShader='attribute vec3 photoUV; varying vec3 vPhoto;\n'+shader.vertexShader
+       .replace('#include <project_vertex>','vPhoto=photoUV;\n#include <project_vertex>')
+     shader.fragmentShader='#define CAB_PHOTO\nuniform sampler2D photoSheet; varying vec3 vPhoto;\n'+shader.fragmentShader
+   }
  }
  body.material=mat
  original.dispose()
@@ -327,9 +362,12 @@ export function civilian(root,index,compact=false,climate,quality={}){
  const rich=!compact&&!!quality.tier&&!quality.mobile
  // The cargo bed uses the same paint as the cab and the same damage
  // parameters. Keep the two exporter batches on the same shader.
+ const sheet=photoSheet(cabs[body.name]?.photo)
+ if(sheet)root.userData.photoSheet=sheet
  for(const part of root.children){
-   if(part.material?.userData===body.material.userData)enamel(part,tint,climate,rich)
+   if(part.material?.userData===body.material.userData)enamel(part,tint,climate,rich,sheet)
  }
  root.userData.paint=body.material
+ cabs[body.name]?.finish?.({body,root,index,climate,compact,quality})
  return root
 }

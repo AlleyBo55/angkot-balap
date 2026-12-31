@@ -1,9 +1,11 @@
+import {contactPatch} from './vehicleSurfaces.js'
+import {bikeFinish} from './vehicles/bikes.js'
 import {ramp,deckEnd} from './flyoverProfile.js'
 import {onToll,groundLane} from './japek.js'
 import * as T from 'three'
 import {banks,southBank} from './banks.js'
 import {divided,oppositeCentre} from './boulevards.js'
-import {model,geometry} from './models.js'
+import {model} from './models.js'
 import {vehicleHash as hash} from './paintProfile.js'
 import meshes from './commute-meshes.json'
 import branches from './sideRoads.json' with {type:'json'}
@@ -38,9 +40,13 @@ function dressTraffic(mesh,finish,night,compact){
    roadCar=mesh.geometry.toNonIndexed()
    const {position:p,color:c}=roadCar.attributes
    const uv=new T.BufferAttribute(new Float32Array(2*p.count),2)
-   const swatch=new T.Color()
+   const swatch=new T.Color(),surface=[]
    for(let i=0;i<p.count;i+=3){
      const code=swatch.fromBufferAttribute(c,i).getHex()
+     // The export includes a solid 18 mm box for the contact patch.
+     // Omit all six faces. The fleet footprint below follows the tyres.
+     if(code===0x262429)continue
+     surface.push(i,i+1,i+2)
      const panel=code===0xdcd9d0,glass=code===0x27333d
      const hub=code===0xafaead
      const centre=Math.abs(p.getX(i)+p.getX(i+1)+p.getX(i+2))/3
@@ -66,7 +72,7 @@ function dressTraffic(mesh,finish,night,compact){
        uv.setXY(j,u/600,1-v/600)
      }
    }
-   roadCar.setIndex(new T.BufferAttribute(Uint16Array.from({length:p.count},(_,i)=>i),1))
+   roadCar.setIndex(new T.BufferAttribute(Uint16Array.from(surface),1))
    roadCar.setAttribute('uv',uv)
    roadCar.userData.shared=true
  }
@@ -93,30 +99,6 @@ function dressTraffic(mesh,finish,night,compact){
  }
 }
 // The three lamp paints share a full red channel, unlike the bodywork.
-// Bake a little light into these vertices once on the shared mesh.
-let restingBike
-function bikeFinish(mesh,stopped=false){
- const geo=mesh.geometry
- if(!geo.userData.lenses){
-   const rgb=geo.attributes.color
-   for(let i=0;i<rgb.count;i++){
-     if(rgb.getX(i)===1)rgb.setXYZ(i,3,rgb.getY(i)*3,rgb.getZ(i)*3)
-   }
-   geo.userData.lenses=true
- }
- if(!stopped)return
- if(!restingBike){
-   // Only the final 108 vertices differ in the foot-down pose.
-   const leg=geometry('Tumpuan',meshes)
-   restingBike=geo.clone()
-   for(const key of ['position','normal']){
-     const target=restingBike.attributes[key].array,src=leg.attributes[key].array
-     target.set(src,target.length-src.length)
-   }
- }
- mesh.geometry=restingBike
-}
-
 // Use the same shoulder intersections as sideRoads and neighbourhood.
 // Park back from the lip, facing the actual tangent of the approach.
 export function waitingRiders(road,key){
@@ -206,6 +188,16 @@ export function commute(group,road,key,local){
    const centre=road.at(start+60,japek?-30:bank?32*side:13)
    mesh.boundingSphere=new T.Sphere(new T.Vector3(centre.x,6,centre.z),104)
    group.add(mesh)
+   let contact
+   if(!bike&&mesh.geometry===roadCar){
+     const pad=contactPatch('commute',2.34,4.96,[[.811,-1.266],[.811,1.312]])
+     pad.geometry.rotateX(-Math.PI/2).translate(0,.021,0)
+     contact=new T.InstancedMesh(pad.geometry,pad.material,max)
+     contact.name='Perjalanan contact'
+     contact.boundingSphere=mesh.boundingSphere
+     contact.instanceMatrix=mesh.instanceMatrix
+     group.add(contact)
+   }
    return t=>{
      let count=0,paintChanged=false
      for(const [field,laneShift,speed,pitch,phase] of lanes){
@@ -248,6 +240,7 @@ export function commute(group,road,key,local){
                        0,cos*sy,sin*sz,bridge?a.y:japek?-.061:crossing?-.032:floor?-.007:11.221,
                        -s*sx,-c*sin*sy,c*cos*sz,a.z, 0,0,0,1)
          mesh.setMatrixAt(count,transform)
+         if(bike)mesh.userData.roll?.(count,-d)
          const slot=(h>>>16)%palette.length
          if(swatches[count]!==slot){
            swatches[count]=slot
@@ -257,6 +250,7 @@ export function commute(group,road,key,local){
          count++
        }
      }
+     if(contact)contact.count=count
      mesh.count=count
      if(count)mesh.instanceMatrix.needsUpdate=true
      if(paintChanged)mesh.instanceColor.needsUpdate=true

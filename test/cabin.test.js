@@ -80,3 +80,18 @@ test('material customizations retain the dome light and the shared texture',()=>
  assert.equal(modes[0].cabinFilm.value,modes[1].cabinFilm.value)
  assert.deepEqual(modes.map(m=>m.patina.value.y),[0,1])
 })
+
+test('cowl follows the shell damage vector, with isolated materials and an undamaged default',()=>{
+ const uniforms=[]
+ for(const index of [0,1]){
+   const crush={value:new T.Vector4(0,0,0,0)}
+   const mesh=fitCabin(make(),cars[index],{},index?crush:undefined)
+   const shader={...T.ShaderLib.phong,uniforms:{}}
+   mesh.material.onBeforeCompile(shader)
+   assert.equal(shader.uniforms.cabinCrush.value.length(),0)
+   if(index)assert.equal(shader.uniforms.cabinCrush,crush)
+   uniforms.push(shader.uniforms.cabinCrush)
+   crush.value.set(.62,0,0,0)
+ }
+ assert.deepEqual(uniforms.map(u=>u.value.x),[0,.62])
+})

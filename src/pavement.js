@@ -298,7 +298,10 @@ const roadColour=`
       float flakes=smoothstep(.23+.205*age,.43+.16*age,erosion);
       float coverage=mix(1.-.48*age,flakes,fade)*(1.-seal);
       vec3 enamel=vColor.rgb/(1.+7.2*paint);
-      diffuseColor.rgb=mix(tar,enamel*(.51+.39*wear),paint*coverage*fade);
+      // Only surviving pigment catches the lights. A bare patch must
+      // keep its asphalt roughness, rain film and scanned stone normal.
+      paint*=coverage*fade;
+      diffuseColor.rgb=mix(tar,enamel*(.51+.39*wear),paint);
     }else diffuseColor.rgb=tar*vColor.rgb;
 
     // Broken bitumen, dusty run-off and compacted earth. All three layers

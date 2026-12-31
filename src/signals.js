@@ -1,3 +1,4 @@
+import {cars} from './sim.js'
 import * as T from 'three'
 import {lights} from './nightTraffic.js'
 
@@ -7,6 +8,7 @@ const truck=[.713,.704,2.966],blind=[.738,.834,1.946],mpv=[.698,.86,1.95]
 // below the red lens, farther out and a little closer to the bumper.
 const wagon=lights.RoofWagon.slice(3),wagonAmber=[.780,1.371,1.902],pickup=[.681,.583,2.115]
 const stock=[truck,blind,wagon,mpv,truck,mpv,wagon,pickup,mpv]
+const futura=[.632,.409,2.185]
 const city=[.831,.794,2.135],utility=[.875,.744,2.135]
 
 // One camera-facing batch for all stop lamps and amber turn indicators,
@@ -65,6 +67,7 @@ export function signals(scene,r,models,traffic){
      }
      if(q.signal===side&&r.t% .72<.38){
        if(centre===wagon)point.set(wagonAmber[0]*side,wagonAmber[1],wagonAmber[2]+dz)
+       else if(centre===futura)point.set(.954*side,.409,2.179)
        else point.set(centre[0]*side,centre[1]+.136,centre[2]+dz)
        point.applyMatrix4(m.matrix)
        origins.setXYZW(n++,point.x,point.y,point.z,1)
@@ -75,7 +78,7 @@ export function signals(scene,r,models,traffic){
    n=0
    for(let i=1;i<models.length;i++){
      const q=r.racers[i]
-     render(models[i],q,q.halfLength>2.14?utility:city)
+     render(models[i],q,cars[q.car]?.body==='futura'?futura:q.halfLength>2.14?utility:city)
    }
    for(let i=0;i<traffic.length;i++)render(traffic[i],r.traffic[i],stock[i])
    geometry.instanceCount=n

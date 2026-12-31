@@ -20,19 +20,11 @@ export function plateSheet(){
  canvas.width=cw*columns;canvas.height=height
  const g=canvas.getContext('2d')
  for(let i=0;i<plateSlots;i++){
-   const {text,date,style}=registration(i),[ground,ink]=styles[style]
+   const {style}=registration(i),[ground,ink]=styles[style]
    const x=i%columns*cw,y=Math.floor(i/columns)*ch
    g.fillStyle=ground;g.fillRect(x,y,cw,ch)
    g.strokeStyle=ink;g.lineWidth=5;g.strokeRect(x+9,y+9,cw-18,ch-18)
-   g.textAlign='center';g.textBaseline='middle'
-   // A pressed edge on the letters: light below, dark above, then the ink.
-   for(const [dx,dy,c] of [[1.5,2,style==='black'?'#00000099':'#ffffff88'],[-1.5,-2,'#00000055'],[0,0,ink]]){
-     g.fillStyle=c
-     g.font='bold 92px "Arial Narrow",Arial,sans-serif'
-     g.fillText(text,x+cw/2+dx,y+66+dy,cw-66)
-     g.font='bold 32px Arial,sans-serif'
-     g.fillText(date,x+cw/2+dx,y+130+dy,160)
-   }
+   // Retain the pressed border, rivets and road spray on an anonymous plate.
    // Dried spray along the lower lip.
    for(let k=0;k<70;k++){
      const u=(Math.sin(k*91.7+i*17)*43758.5453)%1,v=(Math.sin(k*37.3+i*5)*24634.63)%1

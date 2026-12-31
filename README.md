@@ -2,7 +2,7 @@
 
 [**Main sekarang**](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/) · [Panduan lintasan](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/panduan/) · [Garasi angkot](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/?garage) · [Run locally](#run-locally) · [Player guide](GUIDE.md)
 
-[![Angkot Balap — K02 merah melaju di bawah jalan layang Bekasi pada malam hari](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/angkot-balap-bekasi.jpg)](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/)
+[![Angkot Balap — K02 merah melaju di bawah jalan layang Bekasi pada malam hari](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v2/angkot-balap-bekasi.jpg)](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/)
 
 Coba **balapan Kalimalang** dari Jatibening sampai Bekasi Cyber Park, atau pacu K02 Pondok Gede melewati Stadion Patriot menuju flyover Summarecon. Pilih satu dari **13 angkot** dan **10 lintasan**, lalu mulai balapan di HP atau komputer tanpa instalasi.
 
@@ -10,7 +10,7 @@ Angkot Balap is a browser racing game set in Bekasi, Indonesia. Drive an angkot,
 
 | [Bekasi Kota · Hujan malam](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/?course=bekasi-kota&midnight=0&weather=night-rain) | [Kalimalang Sprint · Badai](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/?course=kalimalang&midnight=0&weather=storm) |
 | --- | --- |
-| ![JAK22 di bawah lampu warna-warni Jembatan K.H. Noer Ali Summarecon](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/bekasi-kota.jpg) | ![K02 dan K22A berlomba di sisi Kalimalang saat hujan](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/kalimalang.jpg) |
+| ![JAK22 di bawah lampu warna-warni Jembatan K.H. Noer Ali Summarecon](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v2/bekasi-kota.jpg) | ![K02 dan K22A berlomba di sisi Kalimalang saat hujan](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v2/kalimalang.jpg) |
 
 ## Lintasan balap di Bekasi
 
@@ -70,13 +70,15 @@ Open [the game](http://127.0.0.1:5173/) or [the Indonesian route guide](http://1
 
 ## Runtime assets
 
-[Download the 93 game images](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/angkot-balap-images-v1.zip) · [Screenshots and SHA-256 checksums](https://github.com/AlleyBo55/angkot-balap/releases/tag/images-v1)
+[Download the 103 game images](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v2/angkot-balap-images-v2.zip) · [Screenshots and SHA-256 checksums](https://github.com/AlleyBo55/angkot-balap/releases/tag/images-v2)
 
 The optional image pack contains the artwork, textures, icons, KartaView previews and their license notices. Extract the ZIP into the repository root, keeping existing files. Run `npm run assets` to verify the images and restore the remaining map and audio files. You can also skip the ZIP and use the command alone.
 
 Git contains the game code, text data, tests, license notices and tools. The map binary, images, original race music, Blender scenes, model weights, survey archives and generated builds stay outside Git. The compact JSON geometry in `src/` is a required input shared by the renderer and tests. The web build only reads it.
 
-`npm run assets` restores 105 runtime files (about 31 MB) from the published game into `public/`. It checks each file against [assets.lock.json](assets.lock.json), skips verified copies and refuses redirects or changed local files. It does not need credentials. To use an existing matching asset set instead, pass its `public` directory, containing `roads.bin`, `art/`, the PNG icons and `radio/`.
+The [asset lock](assets.lock.json) covers 115 files. This version adds ten texture sheets and updates the plates on five others. When upgrading from [images-v1](https://github.com/AlleyBo55/angkot-balap/releases/tag/images-v1), move `angkot.webp`, `carry.webp`, `kijang.webp`, `mikro.webp` and `mpv.webp` out of `public/art/` before running `npm run assets`. The command preserves modified files and reports any hash mismatch.
+
+To restore from an existing matching set, pass its `public` directory containing `roads.bin`, `art/`, the PNG icons and `radio/`. See [the art notices](public/NOTICE.txt) for individual texture credits and terms.
 
 ```sh
 npm run assets -- /path/to/existing/public
@@ -87,9 +89,9 @@ If a transfer is interrupted, rerun the command. For a hash mismatch, keep a bac
 
 ## Controls
 
-![Balapan Kalimalang di HP dengan tombol kemudi, rem, drift dan NOS](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/balapan-mobile.jpg)
+![Balapan Kalimalang di HP dengan tombol kemudi, rem, drift dan NOS](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v2/balapan-mobile.jpg)
 
-[See the desktop race HUD](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v1/balapan-desktop.jpg) · [Compare layouts on different screens](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/devices.html)
+[See the desktop race HUD](https://github.com/AlleyBo55/angkot-balap/releases/download/images-v2/balapan-desktop.jpg) · [Compare layouts on different screens](https://angkot-balap-kalimalang.airyoasis16384.chatgpt.site/devices.html)
 
 | Action | Keyboard |
 | --- | --- |

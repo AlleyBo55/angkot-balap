@@ -1,3 +1,4 @@
+import {commercialBodies} from './vehicles/commercial.js'
 import * as T from 'three'
 import {model} from './models.js'
 import {contactPatch} from './vehicleSurfaces.js'
@@ -22,8 +23,6 @@ function makeMaps(texture){
      const x=512*i
      g.fillStyle=i?'#1d2224':'#ffc339'
      g.fillRect(x,0,512,160)
-     text(i?'B 9462 KQ':'B 8107 KJ',i?'white':'black',x+256,62,453,97)
-     text('09 • 29',i?'white':'black',x+256,133,180,35)
    }
    g.fillStyle='#e5e3dc';g.fillRect(0,200,1024,480)
    g.fillStyle=ink;g.fillRect(0,528,1024,152)
@@ -86,7 +85,7 @@ const decorate=`
    float x=p.x<0.?(1.-q.x)*.5:.5+q.x*.5;
    diffuseColor.rgb=texture2D(letterSheet,vec2(x,1.-(.674+q.y*.163))).rgb;
  }
- if(heavy>.5&&p.z< -2.925&&panel&&abs(p.x)<.335&&p.y>1.12&&p.y<1.238){
+ if(!photoReady&&heavy>.5&&p.z< -2.925&&panel&&abs(p.x)<.335&&p.y>1.12&&p.y<1.238){
    vec3 label=texture2D(letterSheet,vec2(.5-p.x/2.99,1.-(.15625+(1.238-p.y)*.331))).rgb;
    diffuseColor.rgb*=.14+.86*smoothstep(.1,.75,label.r);
  }
@@ -166,10 +165,10 @@ function bodyMaterial(m,uniforms){
      cabDent=mix(ends.x,ends.y,smoothstep(-1.65,1.65,along))*
        smoothstep(.81,2.12,abs(along))*(1.-smoothstep(.81,2.2+.88*heavy,position.y));
      transformed.z-=sign(position.z)*cabDent*(.177+.038*sin(position.y*18.+position.x*3.));
-     transformed.y+=.043*cabDent*sin(position.x*17.);
+     transformed.y+=.015*cabDent*sin(abs(position.x)*8.)*smoothstep(.24,.65,abs(position.x));
    `)
    shader.fragmentShader=attrs+`
-     uniform sampler2D letterSheet;
+     uniform sampler2D letterSheet; uniform bool photoReady;
      uniform vec3 enamel;
      ${plateInk}
    `+shader.fragmentShader.replace('#include <color_fragment>',decorate)
@@ -178,7 +177,8 @@ function bodyMaterial(m,uniforms){
 export function commercial(index,texture,outing=0){
  makeMaps(texture)
  const wagon=index===2||index===6,box=index===0||index===4,van=index===1
- const root=new T.Group(),cab=model(van?'GranMax':wagon?'RoofWagon':box?'DieselCab':'LightCab',null,stock)
+ const spec=commercialBodies[trafficVariant(index,outing).kind]
+ const root=new T.Group(),cab=model(spec.cab,null,stock)
  const cargo=van||wagon?null:model(box?'ParcelBox':'MarketBed',null,stock)
  const {paint,flake}=trafficVariant(index,outing)
  const uniforms={
@@ -215,5 +215,6 @@ export function commercial(index,texture,outing=0){
  const contact=contactPatch(cab.name,box?3.03:van?2.37:2.7,box?7.28:van?5.09:5.57,axles)
  root.userData.contact=contact
  root.add(cab,wheels,contact)
+ spec.prepare?.({cab,cargo,wheels,index,uniforms,texture,root})
  return root
 }

@@ -1,3 +1,4 @@
+import {bikeFinish} from '../vehicles/bikes.js'
 import {daylight} from './avenue.js'
 import * as T from 'three'
 import {newRace,cars} from '../sim.js'
@@ -204,12 +205,7 @@ async function start(){
    }
    const rider=model('MotorBebek',null,commuter)
    rider.material.side=T.DoubleSide
-   rider.material.onBeforeCompile=shader=>{
-     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-       if(vColor.r>.995)outgoingLight+=vColor.rgb*1.75;
-       #include <opaque_fragment>
-     `)
-   }
+   bikeFinish(rider)
    return rider
  })
  scene.add(...traffic)

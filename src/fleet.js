@@ -1,3 +1,9 @@
+import {van} from './vehicles/espass.js'
+import {classic} from './vehicles/st100.js'
+import {futura} from './vehicles/futura.js'
+import {apv} from './vehicles/apv.js'
+import {long,kapsul} from './vehicles/kijang.js'
+import {modern} from './vehicles/granmax.js'
 import fleet from './fleet-meshes.json' with {type:'json'}
 import kijang from './kijang-meshes.json' with {type:'json'}
 import transit from './transit-meshes.json' with {type:'json'}
@@ -60,6 +66,12 @@ function build(source,channel,extra){
 }
 export function buildFleet(car,detailed){
  const source=parts[car.body]
- return {paint:build(source,'paint',!detailed&&'wheel'),
-         hardware:build(source,'trim',!detailed&&'simple')}
+ const buffers={paint:build(source,'paint',!detailed&&'wheel'),
+                hardware:build(source,'trim',!detailed&&'simple')}
+ coach[car.body].prepare?.(buffers,car.body,detailed,source)
+ return buffers
 }
+
+// Each family owns its stock UV atlas and mirror socket. prepare runs once
+// per cached geometry, finish per shell, after the standard material hooks.
+export const coach={van,classic,futura,apv,long,kapsul,modern}
